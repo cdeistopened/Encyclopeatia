@@ -1,0 +1,2359 @@
+[
+  {
+    "id": "breakfast-pancakes-and-drinks--masa-harina-protein-pancakes",
+    "title": "Masa harina protein pancakes",
+    "blurb": "a simple 1:1:1:1 ratio by weight: masa harina, whole egg, lactose-free whole milk, and lactose-free low-fat quark, plus salt. Cooked in a wiped-clean pan and flipped once set.",
+    "category": "breakfast",
+    "tier": "community",
+    "parentPage": "breakfast-pancakes-and-drinks"
+  },
+  {
+    "id": "breakfast-pancakes-and-drinks--milk-powder-pancakes",
+    "title": "Milk powder pancakes",
+    "blurb": "the community's most frequently reported \"Peaty staple,\" independently described across several sources with the same core: non-fat milk powder, eggs, salt or baking soda (non-aluminum), cooked in butter or coconut oil. One variant adds cottage cheese and a splash of orange juice, mashing the batter to a \"chunky mashed potato\" consistency before frying.",
+    "category": "breakfast",
+    "tier": "community",
+    "parentPage": "breakfast-pancakes-and-drinks"
+  },
+  {
+    "id": "breakfast-pancakes-and-drinks--danny-roddy-s-oat-bran-milk-powder-pancakes",
+    "title": "Danny Roddy's oat bran milk powder pancakes",
+    "blurb": "oat bran microwaved soft first, then blended with egg, salt, milk powder, and milk, and fried in butter.",
+    "category": "breakfast",
+    "tier": "community",
+    "parentPage": "breakfast-pancakes-and-drinks"
+  },
+  {
+    "id": "breakfast-pancakes-and-drinks--gold-tier-pancakes",
+    "title": "\"Gold Tier\" pancakes",
+    "blurb": "milk, sweetened condensed milk, egg plus an extra yolk, gelatin powder, and milk powder, fried in butter or coconut oil and finished with a squeeze of lemon juice. Distinctive for folding gelatin directly into the batter rather than serving it separately.",
+    "category": "breakfast",
+    "tier": "community",
+    "parentPage": "breakfast-pancakes-and-drinks"
+  },
+  {
+    "id": "breakfast-pancakes-and-drinks--buttermilk-masa-pancakes",
+    "title": "Buttermilk masa pancakes",
+    "blurb": "masa harina, buttermilk, eggs, butter, honey, and baking powder, cooked as a roughly quarter-inch batter, two minutes per side.",
+    "category": "breakfast",
+    "tier": "community",
+    "parentPage": "breakfast-pancakes-and-drinks"
+  },
+  {
+    "id": "breakfast-pancakes-and-drinks--apple-puff-pancakes",
+    "title": "Apple puff pancakes",
+    "blurb": "Gala apples sautéed in butter, folded into the pancake and topped with brown sugar.",
+    "category": "breakfast",
+    "tier": "community",
+    "parentPage": "breakfast-pancakes-and-drinks"
+  },
+  {
+    "id": "breakfast-pancakes-and-drinks--masa-harina-atole",
+    "title": "Masa harina atole",
+    "blurb": "not a pancake but the same base ingredient used as a hot cereal or drink: masa stirred into liquid until thick, sugar and cocoa added early, a whipped egg folded in separately at the end, topped with chocolate, honey, butter, cinnamon, or cold milk.",
+    "category": "breakfast",
+    "tier": "community",
+    "parentPage": "breakfast-pancakes-and-drinks"
+  },
+  {
+    "id": "breakfast-pancakes-and-drinks--the-milkshake-that-peated-the-world",
+    "title": "\"The Milkshake That Peated the World\"",
+    "blurb": "frozen fruit, egg yolks, milk, and honey, blended as a low-appetite-friendly breakfast; credited on X to user B0RN2RUIN as a named riff on another user's (@NgoloTesla) earlier milkshake.",
+    "category": "breakfast",
+    "tier": "community",
+    "parentPage": "breakfast-pancakes-and-drinks"
+  },
+  {
+    "id": "breakfast-pancakes-and-drinks--masa-harina-fruit-cake",
+    "title": "Masa harina fruit cake",
+    "blurb": "masa harina, maple syrup, buttermilk, pumpkin purée, and fruit (blueberries or cherries), baked 50–65 minutes — more brunch cake than pancake, built on the same nixtamalized-corn logic.",
+    "category": "breakfast",
+    "tier": "community",
+    "parentPage": "breakfast-pancakes-and-drinks"
+  },
+  {
+    "id": "gelatin-desserts-and-gummies--valentine-s-day-strawberry-gummies",
+    "title": "Valentine's Day Strawberry Gummies",
+    "blurb": "3 cups water, 1½ cups non-hydrolyzed gelatin (Great Lakes brand) bloomed and set semi-firm ~10 minutes; separately boil 3 cups raw or refined sugar with 2 cups OJ and ¼ cup lime juice for 2 minutes; combine with the gelatin and ½ cup chopped strawberries, stir until no clumps remain, pour into a coconut-oil-greased pan, cool 5 minutes, then refrigerate about an hour until set. Framed explicitly as a corn-syrup-free gummy alternative; heart-shaped cutters suggested for the occasion.",
+    "category": "desserts",
+    "tier": "community",
+    "contributor": "Georgi Dinkov (Haidut)",
+    "contributorUrl": "https://www.functionalps.com",
+    "parentPage": "gelatin-desserts-and-gummies"
+  },
+  {
+    "id": "gelatin-desserts-and-gummies--chocolate-gelatin-bars",
+    "title": "Chocolate Gelatin Bars",
+    "blurb": "3+ Tbsp non-hydrolyzed gelatin (Great Lakes) sat in ¾ cup cold water 5–6 minutes, then blended with 1 cup boiling water and ⅓ cup sugar until dissolved (~2 minutes on low), with 2 cups chocolate chips (Enjoy Life brand, to avoid soy lecithin and other additives) blended in until smooth. Chilled in a square pan, cut into 1-inch squares.",
+    "category": "desserts",
+    "tier": "community",
+    "contributor": "Georgi Dinkov (Haidut)",
+    "contributorUrl": "https://www.functionalps.com",
+    "parentPage": "gelatin-desserts-and-gummies"
+  },
+  {
+    "id": "gelatin-desserts-and-gummies--ray-peat-inspired-gelatin-gummies",
+    "title": "Ray Peat–Inspired Gelatin Gummies",
+    "blurb": "1 cup pulp-free juice, 3 Tbsp grass-fed gelatin, 1–2 Tbsp honey (optional), pinch salt. Bloom ¼ cup of the juice with the gelatin 5–10 minutes, gently warm the rest of the juice (don't boil), stir the bloomed gelatin in until dissolved, add honey and salt, mold, chill 1–2 hours. Keeps a week refrigerated. Ivy Ham has a direct variant using pomegranate juice and tremella mushroom extract (3 Tbsp gelatin, 4 dropperfuls tremella extract, 1 Tbsp raw honey) in place of plain juice-and-honey.",
+    "category": "desserts",
+    "tier": "community",
+    "contributor": "Ivy Ham",
+    "contributorUrl": "https://www.ivyherbal.com",
+    "parentPage": "gelatin-desserts-and-gummies"
+  },
+  {
+    "id": "gelatin-desserts-and-gummies--homemade-rose-marshmallows",
+    "title": "Homemade Rose Marshmallows",
+    "blurb": "actual marshmallows, not a jelly: 3 Tbsp gelatin bloomed in cooled rose-petal tea, combined with a 240°F (soft-ball) sugar syrup made from cane sugar, more rose tea, and salt, then whipped 10–15 minutes until white, glossy, and tripled in volume before setting 6–12 hours and cutting.",
+    "category": "desserts",
+    "tier": "community",
+    "contributor": "Ivy Ham",
+    "contributorUrl": "https://www.ivyherbal.com",
+    "parentPage": "gelatin-desserts-and-gummies"
+  },
+  {
+    "id": "gelatin-desserts-and-gummies--five-minute-vanilla-pudding",
+    "title": "Five-Minute Vanilla Pudding",
+    "blurb": "one tablespoon gelatin, one whole cold egg, one teaspoon vanilla, two tablespoons sugar, and milk, blended together — a genuinely five-minute version of the custard-adjacent gelatin dessert family.",
+    "category": "desserts",
+    "tier": "community",
+    "parentPage": "gelatin-desserts-and-gummies"
+  },
+  {
+    "id": "gelatin-desserts-and-gummies--gelatin-crème-brûlée",
+    "title": "Gelatin Crème Brûlée",
+    "blurb": "roughly 1½ cups whole milk, 1–2 tablespoons sugar, and 1–2 packets (7–14g) of gelatin; the gelatin is bloomed in cold milk, then hot milk, sugar, and vanilla are whisked in vigorously. The distinctive step: chill only about 20 minutes, not until fully set — the poster's own note is that a fully-set gelatin dessert turns \"gummy\" rather than staying custardy, so under-setting on purpose is the point.",
+    "category": "desserts",
+    "tier": "community",
+    "parentPage": "gelatin-desserts-and-gummies"
+  },
+  {
+    "id": "gelatin-desserts-and-gummies--the-gelatin-diaries",
+    "title": "\"The Gelatin Diaries\"",
+    "blurb": "a whole line of recipes reworking mid-century American gelatin-mold desserts (the Jell-O-salad genre) with unflavored gelatin and fruit juice instead of flavored gelatin mix: Crimson Crystal Dessert, 7-Up Salad, Peachy Berry Mold, Coconut Mounds, Ring Around the Fruit, Ruby Cranberry Ring, and similar named molds.",
+    "category": "desserts",
+    "tier": "community",
+    "parentPage": "gelatin-desserts-and-gummies"
+  },
+  {
+    "id": "gelatin-desserts-and-gummies--polish-cheesecake-sernik",
+    "title": "Polish Cheesecake (Sernik)",
+    "blurb": "butter, sugar, four eggs (separated), vanilla, lemon peel, and roughly two pounds of dry curd cheese; whipped egg whites are folded back in for lift before baking. Not a gelatin recipe, but grouped here as the same \"protein-dense set dessert\" family. A plainer, egg-forward version — **Crustless Baked Cheesecake** (cream cheese, sugar, eggs, vanilla, topped with a sour-cream layer) — is documented in full at contra-diet-full-index.",
+    "category": "desserts",
+    "tier": "community",
+    "parentPage": "gelatin-desserts-and-gummies"
+  },
+  {
+    "id": "gelatin-desserts-and-gummies--no-bake-green-tea-cheesecake",
+    "title": "No-Bake Green Tea Cheesecake",
+    "blurb": "cream cheese and/or yogurt or white cheese, milk, unflavored (Knox) gelatin, and sugar, with matcha dissolved in hot water folded in for the green-tea variant; set in the refrigerator rather than baked.",
+    "category": "desserts",
+    "tier": "community",
+    "parentPage": "gelatin-desserts-and-gummies"
+  },
+  {
+    "id": "community-ice-cream-variants--peat-pillman-s-version",
+    "title": "Peat Pillman's version",
+    "blurb": "a stripped-down take: coconut oil, sugar, egg, and milk blended and frozen roughly four hours, skipping the powdered milk and flavor variations of the original.",
+    "category": "ice-cream",
+    "tier": "community",
+    "contributor": "Peat Pillman",
+    "contributorUrl": "https://x.com/PeatPill",
+    "parentPage": "community-ice-cream-variants"
+  },
+  {
+    "id": "community-ice-cream-variants--gijs-heerkens-s-version",
+    "title": "Gijs Heerkens's version",
+    "blurb": "a metric-scaled restatement: 100g coconut oil, 100g sugar, 1 egg, 100ml skim milk, heated and blended, portioned into four and frozen.",
+    "category": "ice-cream",
+    "tier": "community",
+    "parentPage": "community-ice-cream-variants"
+  },
+  {
+    "id": "community-ice-cream-variants--ray-s-ice-cream-gelatin-variant",
+    "title": "\"Ray's Ice Cream\" gelatin variant",
+    "blurb": "a forum riff that adds gelatin (enough to set roughly a pint of the liquid mixture before freezing) specifically to soften the texture straight out of the freezer, since plain high-fat mixtures can still ice up at the edges without an ice cream machine's constant churning.",
+    "category": "ice-cream",
+    "tier": "community",
+    "parentPage": "community-ice-cream-variants"
+  },
+  {
+    "id": "community-ice-cream-variants--meringue-method",
+    "title": "Meringue method",
+    "blurb": "four whole eggs, separated; whip the whites to stiff peaks with sugar (a true meringue), whip the cream separately, fold both together with the yolks and flavoring, then freeze at least two hours. The air whipped into the meringue and cream substitutes for a churn.",
+    "category": "ice-cream",
+    "tier": "community",
+    "parentPage": "community-ice-cream-variants"
+  },
+  {
+    "id": "community-ice-cream-variants--condensed-milk-method",
+    "title": "Condensed-milk method",
+    "blurb": "a second, simpler no-churn approach using sweetened condensed milk as the setting agent instead of a meringue base.",
+    "category": "ice-cream",
+    "tier": "community",
+    "parentPage": "community-ice-cream-variants"
+  },
+  {
+    "id": "community-ice-cream-variants--häagen-dazs",
+    "title": "Häagen-Dazs",
+    "blurb": "the most frequently cited default; short ingredient list (cream, milk, sugar, egg yolks, vanilla), no rBST.",
+    "category": "ice-cream",
+    "tier": "community",
+    "parentPage": "community-ice-cream-variants"
+  },
+  {
+    "id": "community-ice-cream-variants--straus-family-creamery",
+    "title": "Straus Family Creamery",
+    "blurb": "all twelve flavors confirmed carrageenan-free by community checks.",
+    "category": "ice-cream",
+    "tier": "community",
+    "parentPage": "community-ice-cream-variants"
+  },
+  {
+    "id": "mains-and-liver-prep--sweet-sour-danny-roddy-feet",
+    "title": "Sweet & Sour Danny Roddy Feet",
+    "blurb": "chicken feet pressure-cooked until tender, sautéed in beef tallow with black pepper, chili flake, and clove, finished in a rice-vinegar and lime-marmalade glaze.",
+    "category": "mains",
+    "tier": "community",
+    "contributor": "Peat Pillman",
+    "contributorUrl": "https://x.com/PeatPill",
+    "parentPage": "mains-and-liver-prep"
+  },
+  {
+    "id": "mains-and-liver-prep--thermobolic-meal",
+    "title": "Thermobolic Meal",
+    "blurb": "a no-cook plate: Medjool dates, skim milk, Kerrygold butter, and sliced baby Swiss cheese.",
+    "category": "mains",
+    "tier": "community",
+    "contributor": "Thermobolic",
+    "contributorUrl": "https://x.com/Thermobolic",
+    "parentPage": "mains-and-liver-prep"
+  },
+  {
+    "id": "mains-and-liver-prep--masa-harina-liver-and-onions",
+    "title": "Masa harina liver and onions",
+    "blurb": "masa harina used to dredge or thicken a liver-and-onions dish in place of wheat flour, following Peat's own stated grain hierarchy (see pizza-pasta-bread-substitutes); this one remains a technique note rather than a fully sourced named recipe.",
+    "category": "mains",
+    "tier": "community",
+    "parentPage": "mains-and-liver-prep"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--corn-tortilla-crust",
+    "title": "Corn tortilla crust",
+    "blurb": "Trader Joe's corn tortillas, coconut oil dabbed on the underside, topped with strained San Marzano tomatoes, oregano, diced mozzarella, and grated Locatelli, baked around 400°F for 20 minutes. This is the most frequently cited \"safest options for pizza\" solution across forum threads.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--homemade-tomato-sauce",
+    "title": "Homemade tomato sauce",
+    "blurb": "tomato paste, coconut oil, water, seasoning, and a little sugar, used specifically to avoid the seed oils common in jarred pizza sauce.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--arepas-as-a-base",
+    "title": "Arepas as a base",
+    "blurb": "masa harina, water, and salt, shaped into flat cakes and fried in coconut oil; can go savory (cheese, egg, carrot salad) or sweet (maple syrup, honey), and doubles as a flatbread/pizza-adjacent base beyond the tortilla approach.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--sprouted-grain-or-sorghum-spelt-crust",
+    "title": "Sprouted-grain or sorghum-spelt crust",
+    "blurb": "for readers not ready to give up wheat-family flour entirely, two community approaches: a commercial sprouted-grain flour (reported as taking practice to work with but \"worth it\"), or a home blend of roughly one cup sorghum to two cups spelt flour, sprouted before use for better texture and digestibility.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--near-zero-fat-sourdough-crust",
+    "title": "Near-zero-fat sourdough crust",
+    "blurb": "a specific community approach reasoning that long fermentation degrades most of the gluten before baking; one Redditor's version uses about 150g of flour for a 13-inch crust.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--rice-noodles-pasta",
+    "title": "Rice noodles/pasta",
+    "blurb": "Tinkyada brand specifically named, on the logic that the ingredient list is just rice and water.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--gnocchi",
+    "title": "Gnocchi",
+    "blurb": "mostly potato-based, and rarely fortified with the additives found in wheat pasta.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--korean-japchae-vermicelli",
+    "title": "Korean japchae vermicelli",
+    "blurb": "made from white sweet potato starch rather than wheat.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--rice-congee",
+    "title": "Rice congee",
+    "blurb": "a porridge-style rice preparation as a pasta-meal substitute rather than a literal noodle swap.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--polenta-or-fried-grits",
+    "title": "Polenta or fried grits",
+    "blurb": "cooked, chilled, sliced, and browned in coconut oil, used as a starch component in place of pasta.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--ugali",
+    "title": "Ugali",
+    "blurb": "boiled cornmeal and milk, an East African preparation used the same way.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--injera",
+    "title": "Injera",
+    "blurb": "fermented teff flatbread, gluten-free and, per the thread's framing, \"partially pre-digested\" by its fermentation process, similar in spirit to the sourdough argument above.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--masa-harina-cornbread",
+    "title": "Masa harina cornbread",
+    "blurb": "a standard cornbread recipe with masa harina substituted for cornmeal, with extra milk added since masa absorbs more liquid than cornmeal or wheat flour does.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--cassava-flour",
+    "title": "Cassava flour",
+    "blurb": "used by Peat-adjacent commentator Brad Marshall, cited as another grain-free flour option.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--homemade-corn-tortillas",
+    "title": "Homemade corn tortillas",
+    "blurb": "recommended over store-bought specifically because commercial tortillas often contain added seed oils; making your own from masa harina avoids that.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "pizza-pasta-bread-substitutes--unhybridized-heritage-wheat",
+    "title": "Unhybridized heritage wheat",
+    "blurb": "floated in one community thread as a lower-gluten option for readers unwilling to give up wheat-family flour entirely, distinct from the sprouted/sourdough mitigation strategies above.",
+    "category": "pizza-pasta-bread",
+    "tier": "community",
+    "parentPage": "pizza-pasta-bread-substitutes"
+  },
+  {
+    "id": "snacks-and-drinks--nature-s-gatorade",
+    "title": "\"Nature's Gatorade\"",
+    "blurb": "Mountain Valley spring water, lemon juice, raw honey, and salt, sometimes with a commercial electrolyte concentrate added; credited to an X/content creator known as \"Cooking with Chris.\"",
+    "category": "snacks-drinks",
+    "tier": "community",
+    "parentPage": "snacks-and-drinks"
+  },
+  {
+    "id": "snacks-and-drinks--salt-lemonade",
+    "title": "Salt-lemonade",
+    "blurb": "a pinch or more of salt stirred into lemonade or orange juice, cited in one community thread as an Indian-recipe-inspired hot-weather electrolyte fix, alongside the reminder that Peat's own daily-diet writing already assumes a milk-and-OJ baseline that's largely electrolyte-adequate on its own (see core-diet-protocol).",
+    "category": "snacks-drinks",
+    "tier": "community",
+    "parentPage": "snacks-and-drinks"
+  },
+  {
+    "id": "snacks-and-drinks--café-con-leche",
+    "title": "Café con leche",
+    "blurb": "strong coffee combined with milk heated with sugar until foamy.",
+    "category": "snacks-drinks",
+    "tier": "community",
+    "parentPage": "snacks-and-drinks"
+  },
+  {
+    "id": "snacks-and-drinks--retard-strength-cold-brew",
+    "title": "\"Retard Strength\" cold brew",
+    "blurb": "a quarter tin of Café Bustelo steeped in water for 36 hours, then French-pressed; described by its poster as \"so strong it almost tastes like alcohol.\" Credited to a community member named Nicholas Stumphauzer.",
+    "category": "snacks-drinks",
+    "tier": "community",
+    "parentPage": "snacks-and-drinks"
+  },
+  {
+    "id": "snacks-and-drinks--gelatin-in-coffee",
+    "title": "Gelatin-in-coffee",
+    "blurb": "a tablespoon of gelatin bloomed in a few tablespoons of cold water, then stirred into warm coffee or broth, as a way to hit a daily gelatin target (Peat's own writing suggests roughly 3–6 tablespoons of gelatin a day, about 30% of total protein intake) without a separate dessert.",
+    "category": "snacks-drinks",
+    "tier": "community",
+    "parentPage": "snacks-and-drinks"
+  },
+  {
+    "id": "snacks-and-drinks--prairie-oyster-style-snack",
+    "title": "Prairie Oyster-style snack",
+    "blurb": "a raw egg yolk with Worcestershire sauce, vinegar or hot sauce, salt, and pepper, sometimes with tomato juice, swallowed whole as a quick protein hit; adapted from the classic hangover-cure preparation.",
+    "category": "snacks-drinks",
+    "tier": "community",
+    "parentPage": "snacks-and-drinks"
+  },
+  {
+    "id": "snacks-and-drinks--raw-egg-sterilization-step",
+    "title": "Raw-egg sterilization step",
+    "blurb": "briefly dipping a raw egg in boiling water (roughly three minutes) before cracking it into a blended drink, cited as the community's standard salmonella-risk mitigation for any raw-egg recipe (Orange Julius included — see breakfast-pancakes-and-drinks).",
+    "category": "snacks-drinks",
+    "tier": "community",
+    "parentPage": "snacks-and-drinks"
+  },
+  {
+    "id": "technique-and-life-hacks--temperature-matching",
+    "title": "Temperature-matching",
+    "blurb": "warm the coconut oil and whatever liquid it's going into (milk, for instance) to roughly the same temperature — around 95°F/35°C is the figure most often cited — before combining. Adding cold coconut oil to a cold or room-temperature liquid produces small solid flecks instead of a smooth blend.",
+    "category": "technique",
+    "tier": "community",
+    "parentPage": "technique-and-life-hacks"
+  },
+  {
+    "id": "technique-and-life-hacks--egg-yolk-as-emulsifier",
+    "title": "Egg yolk as emulsifier",
+    "blurb": "the same principle as mayonnaise: egg yolk's natural lecithin holds oil and water together in suspension. This is the mechanism behind ice-cream and shows up again in custard and several of the mains-and-liver-prep variants.",
+    "category": "technique",
+    "tier": "community",
+    "parentPage": "technique-and-life-hacks"
+  },
+  {
+    "id": "technique-and-life-hacks--stick-blending-with-honey",
+    "title": "Stick-blending with honey",
+    "blurb": "coconut oil stick-blended with raw honey is reported to emulsify smoothly, giving a spreadable, non-separating mixture.",
+    "category": "technique",
+    "tier": "community",
+    "parentPage": "technique-and-life-hacks"
+  },
+  {
+    "id": "technique-and-life-hacks--a-handheld-milk-frother",
+    "title": "A handheld milk frother",
+    "blurb": "whisking the combined liquid with a frother disperses the oil into fine droplets rather than letting it pool on the surface, achieving in a warm pan what a stand blender does at higher speed.",
+    "category": "technique",
+    "tier": "community",
+    "parentPage": "technique-and-life-hacks"
+  },
+  {
+    "id": "technique-and-life-hacks--straight-into-hot-coffee",
+    "title": "Straight into hot coffee",
+    "blurb": "blending hot coconut oil directly into coffee is reported as an easy way to work a meaningful dose (up to several tablespoons) into the diet without tasting or feeling it separately.",
+    "category": "technique",
+    "tier": "community",
+    "parentPage": "technique-and-life-hacks"
+  },
+  {
+    "id": "technique-and-life-hacks--baking-soda-against-citrus-curdling",
+    "title": "Baking soda against citrus curdling",
+    "blurb": "a pinch of baking soda stops milk from curdling when combined with orange juice or another acidic ingredient, used in both the breakfast-pancakes-and-drinks and various milk-powder pancake recipes.",
+    "category": "technique",
+    "tier": "community",
+    "parentPage": "technique-and-life-hacks"
+  },
+  {
+    "id": "technique-and-life-hacks--partially-frozen-oj-or-oj-concentrate",
+    "title": "Partially frozen OJ, or OJ concentrate",
+    "blurb": "an alternative fix for the same milk-plus-orange-juice curdling problem when making core-diet-protocol: using partially frozen juice, or blending it as a smoothie with concentrate instead of fresh-squeezed juice, reduces the acid's contact time before it's diluted into the milk.",
+    "category": "technique",
+    "tier": "community",
+    "parentPage": "technique-and-life-hacks"
+  },
+  {
+    "id": "technique-and-life-hacks--raw-egg-sterilization",
+    "title": "Raw egg sterilization",
+    "blurb": "briefly dipping a whole raw egg in boiling water (roughly three minutes) before cracking it into a blended drink, cited as a standard salmonella mitigation across every raw-egg recipe in this collection.",
+    "category": "technique",
+    "tier": "community",
+    "parentPage": "technique-and-life-hacks"
+  },
+  {
+    "id": "technique-and-life-hacks--powdered-milk-anti-caking-agents",
+    "title": "Powdered milk anti-caking agents",
+    "blurb": "Peat's own caution (see ray-peat-pancakes) that powdered milk should be free of anti-caking agents; the community has specifically flagged **silica**, used to keep powdered vitamin A/D fortificant free-flowing, as showing up even in some \"Whole Foods\"-branded milk powders. Check labels rather than assuming a health-food-store brand is automatically clean.",
+    "category": "technique",
+    "tier": "community",
+    "parentPage": "technique-and-life-hacks"
+  },
+  {
+    "id": "technique-and-life-hacks--ice-cream-brand-shortlist",
+    "title": "Ice cream brand shortlist",
+    "blurb": "see community-ice-cream-variants for the specific carrageenan-free brands the community has checked.",
+    "category": "technique",
+    "tier": "community",
+    "parentPage": "technique-and-life-hacks"
+  },
+  {
+    "id": "technique-and-life-hacks--grain-hierarchy",
+    "title": "Grain hierarchy",
+    "blurb": "see pizza-pasta-bread-substitutes for Peat's own ranked list of which starches to reach for first.",
+    "category": "technique",
+    "tier": "community",
+    "parentPage": "technique-and-life-hacks"
+  },
+  {
+    "id": "sources-recipeats-full-index--ray-peat-s-breakfast",
+    "title": "Ray Peat's Breakfast",
+    "blurb": "café con leche (coffee + hot milk), fresh OJ, 2–3 eggs scrambled in butter with cheese melted in.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "contributor": "Master Metabolism",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--the-milkshake-that-peated-the-world",
+    "title": "The Milkshake That Peated the World",
+    "blurb": "1–3 Tbsp honey, 3–4 egg yolks, 250–350g frozen fruit, 16–20 oz 1% milk, optional coconut oil/cinnamon/espresso. Milk poured last so it just crests the blender contents; blend 60s, agitate, blend 30s more. Goat milk can sub in for weight gain. Creator recommends drinking it outdoors before a walk.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "contributor": "B0RN2RUIN",
+    "contributorUrl": "https://x.com/B0RN2RUIN",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--buttermilk-masa-pancakes",
+    "title": "Buttermilk Masa Pancakes",
+    "blurb": "2½ cups buttermilk, 1½ cups masa harina, 2 tsp baking powder, ½ tsp salt, 2 eggs, ⅓ cup melted butter, ¼ cup honey. Standard wet/dry-combine, fry ¼-inch thick, ~2 min per side.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "contributor": "Masienda",
+    "contributorUrl": "https://masienda.com",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--golden-smoothie",
+    "title": "Golden Smoothie",
+    "blurb": "250g mango, 12–16 oz milk, 1.5 oz sweetened condensed milk, ¼ tsp cinnamon, 2 egg yolks, optional maple syrup/coconut oil/strawberries/nutmeg. Same \"milk last, crest the blender\" technique as the milkshake above.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "contributor": "B0RN2RUIN",
+    "contributorUrl": "https://x.com/B0RN2RUIN",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--breakfast-tacos",
+    "title": "Breakfast Tacos",
+    "blurb": "6 corn tortillas, 4 oz cheese, butter, 2 eggs, optional fruit/green pepper/hot sauce/mushrooms. Whites cooked with pepper, yolks folded in with cheese at the end, wrapped in warmed tortillas.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "contributor": "Metabolic Supremacy",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--crispy-hash-brown-eggs-benedict",
+    "title": "Crispy Hash Brown Eggs Benedict",
+    "blurb": "hollandaise (4 egg yolks, lemon juice, ½ cup melted butter, salt) built by whisking over simmering water and drizzling in butter; hash browns from grated, squeezed-dry potato fried in coconut oil; poached eggs; assembled and garnished with chives.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "contributor": "Metabolic Supremacy",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--danny-roddy-oat-bran-milk-powder-pancakes",
+    "title": "Danny Roddy Oat Bran Milk Powder Pancakes",
+    "blurb": "oat bran microwaved soft, blended with egg, salt, milk powder, and a little milk, fried in butter. See also breakfast-pancakes-and-drinks.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--french-toast",
+    "title": "French Toast",
+    "blurb": "2 eggs, 2 Tbsp heavy cream, sourdough, coconut oil, butter. Soak, fry, hold warm in a 200°F oven.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "contributor": "Dodie Anderson",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--uovo-sbattuto",
+    "title": "Uovo Sbattuto",
+    "blurb": "1 egg yolk whipped with 2 Tbsp sugar to a pale zabaglione, optional splash of red wine, hot coffee stirred in, drunk immediately while foamy.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "contributor": "Chef Stefano's Mom",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--mussolini-s-breakfast",
+    "title": "Mussolini's Breakfast",
+    "blurb": "one glass of milk, drunk slowly at the table \"properly salivated.\" (A joke entry, tagged as such on the site.)",
+    "category": "breakfast",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--strawberry-milkshake-breakfast",
+    "title": "Strawberry Milkshake Breakfast",
+    "blurb": "2 cups skim milk, 2 cups frozen strawberries, 2 Tbsp honey, 20g coconut oil, 5g creatine monohydrate, blended.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "contributor": "cynomel muncher",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--ray-peat-s-egg-cheese-scramble",
+    "title": "Ray Peat's Egg Cheese Scramble",
+    "blurb": "1 egg, 1 oz hard cheese, 2 Tbsp milk, butter, optional salt; cheese melted with milk first, then egg scrambled in.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--oat-bran-porridge",
+    "title": "Oat Bran Porridge",
+    "blurb": "½ dl oat bran, 1 dl milk, 1 dl water, optional sugar/salt, microwaved.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--potato-juice-scramble",
+    "title": "Potato Juice \"Scramble\"",
+    "blurb": "juiced white potatoes, rested to let starch settle, the clearer top liquid discarded, the thick starchy juice cooked in ghee 10–15 min until it thickens into a scramble-like texture.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "contributor": "spicegirl",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--casein-pancakes",
+    "title": "Casein Pancakes",
+    "blurb": "egg, light milk, optional caster sugar, melted butter, casein protein powder, whisked to batter and fried.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "contributor": "Saturée",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--egg-bites",
+    "title": "Egg Bites",
+    "blurb": "6 eggs, ricotta, cubed white cheddar, cornstarch, white pepper, baked in a muffin tin in a water bath.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--syrniki",
+    "title": "Syrniki",
+    "blurb": "500g farmer's cheese, 140g coconut flour, 4 eggs, 100g sugar, salt; formed into patties, fried in coconut oil. Reportedly softer and fluffier the next day.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--ray-peat-s-orange-julius",
+    "title": "Ray Peat's Orange Julius",
+    "blurb": "see the full writeup at breakfast-pancakes-and-drinks.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--ray-peat-inspired-café-con-leche",
+    "title": "Ray Peat Inspired Café con Leche",
+    "blurb": "8 Tbsp finely ground coffee pour-over, milk heated with sugar until foamy, combined.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "contributor": "Danny Roddy",
+    "contributorUrl": "https://dannyroddy.com",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--nature-s-gatorade",
+    "title": "Nature's Gatorade",
+    "blurb": "1 liter Mountain Valley spring water, juice of 1 lemon, 1–2 Tbsp raw honey, pinch salt, 1–2 tsp E-Lyte electrolyte concentrate.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "contributor": "Cooking with Chris",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--retard-strength-cold-brew",
+    "title": "Retard Strength Cold Brew",
+    "blurb": "¼ container Café Bustelo (3.33 oz) steeped in 1–2 quarts water for 36 hours, then French-pressed.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "contributor": "Nicholas Stumphauzer",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--piña-colada",
+    "title": "Piña Colada",
+    "blurb": "pineapple juice, coconut cream, heavy cream, white rum, ice, blended — the one overtly alcoholic entry in this whole category.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--strawberry-milk",
+    "title": "Strawberry Milk",
+    "blurb": "strawberries simmered with sugar into a syrup, blended into cold milk.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--grape-milkshake",
+    "title": "Grape Milkshake",
+    "blurb": "seedless grapes, milk, optional vanilla ice cream, honey or sugar, blended.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--the-coco-nuke",
+    "title": "The Coco Nuke",
+    "blurb": "vitamin B3/B5/B7, then 3 Tbsp coconut oil 20 minutes later, then activated charcoal. Tagged \"non-food\" on the site — a supplement-timing protocol, not something to eat or drink as a beverage.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "contributor": "MineralChief",
+    "contributorUrl": "https://x.com/MineralChief",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--orange-soda-syrup",
+    "title": "Orange Soda Syrup",
+    "blurb": "orange zest massaged into sugar, combined with fresh OJ and gently heated, steeped, strained, bottled; mixed 2–4 Tbsp syrup to 8–12 oz sparkling water to serve.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--anabology-dinner",
+    "title": "Anabology Dinner",
+    "blurb": "White Oak Pastures ground beef fried in butter or coconut oil, A2 cheddar, nixtamalized corn chips, optional potatoes.",
+    "category": "mains",
+    "tier": "source-index",
+    "contributor": "Anabology",
+    "contributorUrl": "https://x.com/anabology",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--thermobolic-meal",
+    "title": "Thermobolic Meal",
+    "blurb": "Medjool dates, skim milk, Kerrygold butter, baby Swiss cheese slices — no cooking, assembled and eaten.",
+    "category": "mains",
+    "tier": "source-index",
+    "contributor": "Thermobolic",
+    "contributorUrl": "https://x.com/Thermobolic",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--slow-cooked-beef-shank-with-gelatin-gravy",
+    "title": "Slow-Cooked Beef Shank with Gelatin Gravy",
+    "blurb": "beef shanks seared and simmered ~2 hours in water with onion/garlic/oregano, then the braising liquid thickened with einkorn flour, lemon, and bloomed gelatin into a gravy, served over the shanks with rice.",
+    "category": "mains",
+    "tier": "source-index",
+    "contributor": "Metabolic Supremacy",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--organic-beef-burger",
+    "title": "Organic Beef Burger",
+    "blurb": "a straightforward burger built on sourdough buns with cheddar, lettuce, onion, pickle, ketchup, mustard.",
+    "category": "mains",
+    "tier": "source-index",
+    "contributor": "Anabology",
+    "contributorUrl": "https://x.com/anabology",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--bacalhau-com-natas",
+    "title": "Bacalhau com Natas",
+    "blurb": "layered cod, potato, and a nutmeg-seasoned milk-and-cream sauce, baked.",
+    "category": "mains",
+    "tier": "source-index",
+    "contributor": "Metabolic Supremacy",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--simple-creamy-sautéed-liver",
+    "title": "Simple Creamy Sautéed Liver",
+    "blurb": "calf's liver seared briefly in butter, optional pan gravy of broth and cream.",
+    "category": "mains",
+    "tier": "source-index",
+    "contributor": "Dodie Anderson",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--bioenergetic-burger-patties",
+    "title": "Bioenergetic Burger Patties",
+    "blurb": "500g lean grass-fed ground beef, 10g gelatin (bloomed and mixed in), 1g calcium carbonate per patty, 1 Tbsp refined coconut oil. This is the fullest confirmed version of the recipe also known as the \"Bulgarian Bioenergetic Burger\" — see mains-and-liver-prep, which should be read alongside this entry since an earlier research pass reported a slightly different fat quantity (40g hydrogenated coconut oil vs. this page's 1 Tbsp refined coconut oil per batch); this page is the more directly-sourced version.",
+    "category": "mains",
+    "tier": "source-index",
+    "contributor": "Georgi Dinkov (Haidut)",
+    "contributorUrl": "https://www.functionalps.com",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--sweet-sour-danny-roddy-feet",
+    "title": "Sweet & Sour Danny Roddy Feet",
+    "blurb": "pressure-cooked chicken feet, sautéed in beef tallow with pepper/chili flake/clove, glazed with rice vinegar and lime marmalade.",
+    "category": "mains",
+    "tier": "source-index",
+    "contributor": "Peat Pillman",
+    "contributorUrl": "https://x.com/PeatPill",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--chicken-fricassee",
+    "title": "Chicken Fricassee",
+    "blurb": "whole chicken plus necks/feet for stock, chilled and defatted overnight, thickened with gelatin and tempered egg yolk, finished with cream; potatoes mashed with butter and cream alongside.",
+    "category": "mains",
+    "tier": "source-index",
+    "contributor": "Dodie Anderson",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--real-chicken-soup",
+    "title": "Real Chicken Soup",
+    "blurb": "chicken breast, potato, celery, carrot, onion, garlic, gelatin broth, herbs, finished with a portion of the potatoes blended into the broth with milk for body.",
+    "category": "mains",
+    "tier": "source-index",
+    "contributor": "Metabolic Supremacy",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--fried-oysters",
+    "title": "Fried Oysters",
+    "blurb": "oysters soaked in buttermilk, coated in masa harina and spices, fried in coconut oil at 350°F.",
+    "category": "mains",
+    "tier": "source-index",
+    "contributor": "GNC DESTROYER",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--baked-honey-marinated-cod",
+    "title": "Baked Honey-Marinated Cod",
+    "blurb": "cod marinated overnight in honey, coconut aminos, rice vinegar, ginger, pepper, then baked at 450°F.",
+    "category": "mains",
+    "tier": "source-index",
+    "contributor": "Metabolic Supremacy",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--peaty-chicken-nugget",
+    "title": "Peaty Chicken Nugget",
+    "blurb": "salt-brined chicken breast, ground and dried, bound with masa harina, fried in coconut oil with stearic acid at 375°F.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--oyster-stew",
+    "title": "Oyster Stew",
+    "blurb": "oysters cooked briefly in scalded milk until the edges curl, finished with butter and salt.",
+    "category": "mains",
+    "tier": "source-index",
+    "contributor": "Dodie Anderson",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--pho",
+    "title": "Pho",
+    "blurb": "a full from-scratch beef-bone-and-oxtail broth (10 hours), traditional aromatics, served with rice noodles, raw beef slices, bean sprouts, and the usual pho garnishes.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--crock-pot-beef-stew",
+    "title": "Crock Pot Beef Stew",
+    "blurb": "chuck, seared and braised with wine, broth, root vegetables, and herbs; optionally thickened with bloomed gelatin at the end.",
+    "category": "mains",
+    "tier": "source-index",
+    "contributor": "Cooking with Chris",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--new-england-clam-chowder",
+    "title": "New England Clam Chowder",
+    "blurb": "potato cooked in milk, finished with half-and-half, butter, and clams with their juice.",
+    "category": "mains",
+    "tier": "source-index",
+    "contributor": "Dodie Anderson",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--oyster-mignonette",
+    "title": "Oyster Mignonette",
+    "blurb": "champagne vinegar, minced shallot, pepper, salt, marinated an hour and served over oysters on the half shell.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--ray-peat-s-coconut-oil-ice-cream",
+    "title": "Ray Peat's Coconut Oil Ice Cream",
+    "blurb": "the canonical recipe: egg + yolk, cane sugar, coconut oil warmed to 95°F blended in, milk warmed to match, optional flavorings, frozen 6–8 hours with periodic stirring. See ice-cream for the full writeup.",
+    "category": "desserts",
+    "tier": "source-index",
+    "contributor": "Ray Peat",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--peat-pillman-ice-cream",
+    "title": "Peat Pillman Ice Cream",
+    "blurb": "a simplified version: coconut oil, sugar, egg, milk warmed briefly, blended, frozen (or drunk as a milkshake without freezing).",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--raw-egg-nationalist-s-no-churn-anabolic-ice-cream",
+    "title": "Raw Egg Nationalist's No-Churn Anabolic Ice Cream",
+    "blurb": "4 eggs separated, whites whipped to stiff peaks with sugar (a true meringue), folded with whipped cream and the yolks; vanilla, coffee, berry, or rum-raisin variants. See community-ice-cream-variants.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--beef-liver-pâté",
+    "title": "Beef Liver Pâté",
+    "blurb": "liver fried hard in coconut oil, blended with milk, salt, tamari, and hot sauce, strained, chilled. See mains-and-liver-prep.",
+    "category": "desserts",
+    "tier": "source-index",
+    "contributor": "Danny Roddy",
+    "contributorUrl": "https://dannyroddy.com",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--rice-pudding-for-retards",
+    "title": "Rice Pudding for Retards",
+    "blurb": "rice deliberately overboiled, drowned in sweetened condensed milk, optional egg yolks.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--peaty-gelatin-flan",
+    "title": "Peaty Gelatin Flan",
+    "blurb": "brown-sugar caramel base, egg-and-brown-sugar custard with gelatin dissolved into the milk, lemon zest, baked in a water bath, unmolded once set.",
+    "category": "desserts",
+    "tier": "source-index",
+    "contributor": "Ray Peat HubblyBubbly Emporium",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--haytali",
+    "title": "Haytali",
+    "blurb": "a Cypriot milk-and-gelatin pudding, set and topped with a scoop of vanilla ice cream and rose syrup.",
+    "category": "desserts",
+    "tier": "source-index",
+    "contributor": "yayla.de",
+    "contributorUrl": "https://www.yayla.de",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--raw-egg-nationalist-s-caramel-sauce",
+    "title": "Raw Egg Nationalist's Caramel Sauce",
+    "blurb": "sugar melted to caramel, butter and cream stirred in off the heat, finished with sea salt flakes; served over ice cream.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-recipeats-full-index--gelatin-liver-pâté",
+    "title": "Gelatin Liver Pâté",
+    "blurb": "caramelized onion, garlic, and liver blended with gelatin bloomed in warm milk/butter/cream, set in jars, sealed with a poured fat cap. The recipe's own closing note: \"Be a good Peater and gift the little jars... to your neighbors or parents.\"",
+    "category": "desserts",
+    "tier": "source-index",
+    "contributor": "Ray Peat HubblyBubbly Emporium",
+    "sourceHub": "ReciPeats",
+    "sourceUrl": "https://recipeats.org",
+    "parentPage": "sources-recipeats-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--easy-curry-with-coconut-and-fish",
+    "title": "Easy Curry with Coconut and Fish",
+    "blurb": "cod or barramundi, zucchini noodles, sweet potato, rice noodles, bone broth, coconut cream, lemon.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--butter-chicken-with-vegetables",
+    "title": "Butter Chicken with Vegetables",
+    "blurb": "spiced chicken, potato, pumpkin, green beans, tomato, stock, coconut cream.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--sweet-paprika-cod",
+    "title": "Sweet Paprika Cod",
+    "blurb": "paprika-seasoned white fish with mango and optional capsicum/pineapple.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--rice-bake",
+    "title": "Rice Bake",
+    "blurb": "cooked rice, sweet potato, cheddar, sautéed onion/capsicum/mushroom/spinach, egg, gluten-free flour.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--veggie-burger",
+    "title": "Veggie Burger",
+    "blurb": "baked pumpkin, cooked vegetables, egg, breadcrumbs, potato starch, cheddar, rice, mushroom, onion, spices.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--easy-frittata",
+    "title": "Easy Frittata",
+    "blurb": "eggs with pumpkin, potato, spinach, onion, herbs.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--easy-breakfast-casserole",
+    "title": "Easy Breakfast Casserole",
+    "blurb": "grated zucchini, mushroom, onion, eggs, optional bacon/ham/cheese.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--high-protein-rice-salad",
+    "title": "High Protein Rice Salad",
+    "blurb": "cooked rice, papaya, cucumber, Kalamata olives, scrambled egg, tuna.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--high-protein-ice-cream",
+    "title": "High Protein Ice Cream",
+    "blurb": "skim condensed milk, skim cottage cheese, vanilla, salt, optional gelatin.",
+    "category": "ice-cream",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--chocolate-peanut-butter-ice-cream",
+    "title": "Chocolate Peanut Butter Ice Cream",
+    "blurb": "skim condensed milk, skim milk, cacao powder, PB2 (peanut butter powder), vanilla.",
+    "category": "ice-cream",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--vanilla-ice-cream",
+    "title": "Vanilla Ice Cream",
+    "blurb": "skim condensed milk, skim milk, vanilla, salt.",
+    "category": "ice-cream",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--healthy-chocolate-paddle-pops",
+    "title": "Healthy Chocolate Paddle Pops",
+    "blurb": "honey, potato starch, vanilla, skim milk, cacao powder.",
+    "category": "ice-cream",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--fruit-popsicles",
+    "title": "Fruit Popsicles",
+    "blurb": "OJ, coconut water, honey, potato starch, salt, optional gelatin.",
+    "category": "ice-cream",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--cherry-blueberry-popsicles",
+    "title": "Cherry & Blueberry Popsicles",
+    "blurb": "frozen cherries/blueberries, OJ, honey, potato starch, optional coconut water and gelatin.",
+    "category": "ice-cream",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--low-fat-chewy-plum-fudge",
+    "title": "Low-Fat Chewy Plum Fudge",
+    "blurb": "skim condensed milk, skim powdered milk, prunes, salt.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--chewy-milk-fudge",
+    "title": "Chewy Milk Fudge",
+    "blurb": "skim condensed milk, skim powdered milk, cacao butter, salt.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--chocolate-mousse-high-protein-low-fat",
+    "title": "Chocolate Mousse, High Protein Low Fat",
+    "blurb": "cottage cheese, sweetened condensed milk, cocoa powder, PB2, sour cherries.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--brownies-with-applesauce",
+    "title": "Brownies with Applesauce",
+    "blurb": "applesauce (replacing oil), cacao, skim powdered milk, skim sweetened condensed milk, salt.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--gluten-free-fruit-cake",
+    "title": "Gluten-Free Fruit Cake",
+    "blurb": "Medjool dates, OJ, gluten-free self-raising flour, butter, banana, salt.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--potato-shortbread",
+    "title": "Potato Shortbread",
+    "blurb": "potato starch, butter, coconut sugar, vanilla extract.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--gluten-free-blueberry-muffins",
+    "title": "Gluten-Free Blueberry Muffins",
+    "blurb": "eggs, salt, sugar, potato starch, bicarb soda, blueberries.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--vanilla-sweet-potato-frosting",
+    "title": "Vanilla Sweet Potato Frosting",
+    "blurb": "baked white sweet potato, melted butter, icing sugar, vanilla, salt, optional coconut milk.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--chocolate-sweet-potato-pie",
+    "title": "Chocolate Sweet Potato Pie",
+    "blurb": "macadamia-nut base, baked sweet potato filling, coconut cream, gelatin, honey, cocoa powder.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--lemon-gummie-lollies-sour-gummies",
+    "title": "Lemon Gummie Lollies (Sour Gummies)",
+    "blurb": "gelatin, lemon juice, honey.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--coffee-gummies",
+    "title": "Coffee Gummies",
+    "blurb": "milk, honey, beef gelatin, vanilla, PB2, coffee.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--passionfruit-blueberry-gummies-popsicles",
+    "title": "Passionfruit/Blueberry Gummies & Popsicles",
+    "blurb": "frozen blueberries, passionfruit coconut water, honey, gelatin.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--banana-buzz-smoothie",
+    "title": "Banana Buzz Smoothie",
+    "blurb": "banana, coffee, skim milk, coconut sugar, ice, optional gelatin.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--mushroom-cottage-cheese-dip",
+    "title": "Mushroom Cottage Cheese Dip",
+    "blurb": "mushrooms, ghee, salt, onion powder, paprika, bone broth, skim cottage cheese.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--nut-free-power-balls",
+    "title": "Nut-Free Power Balls",
+    "blurb": "Medjool dates, rice puffs, chocolate chips, sweetened condensed milk, salt.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--low-fat-custard",
+    "title": "Low-Fat Custard",
+    "blurb": "skim milk, skim sweetened condensed milk, vanilla, salt, potato starch.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--healthy-potato-salad",
+    "title": "Healthy Potato Salad",
+    "blurb": "boiled potatoes, hard-boiled eggs, olive oil, coconut cream, salt, pepper, optional vegetables.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--easy-appetizers",
+    "title": "Easy Appetizers",
+    "blurb": "(1) avocado dip with Greek yogurt and salt; (2) peanut-butter-and-tahini dip with olive oil; (3) cucumber with feta and tomato.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--coconut-ice-cream-vanilla-coconut-bliss",
+    "title": "Coconut Ice Cream (Vanilla Coconut Bliss)",
+    "blurb": "coconut cream, maple syrup, vanilla, coconut oil.",
+    "category": "ice-cream",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--healthy-white-chocolate-fudge",
+    "title": "Healthy White Chocolate Fudge",
+    "blurb": "raw macadamia nuts, honey, vanilla, cacao butter, milk powder.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--macadamia-chocolate-toffee",
+    "title": "Macadamia Chocolate Toffee",
+    "blurb": "macadamia-nut/butter/honey/rock-salt base plus a chocolate layer of cacao butter, coconut oil, cacao powder, maple syrup, PB2.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--chocolate-cheesecake-fudge",
+    "title": "Chocolate Cheesecake Fudge",
+    "blurb": "Philadelphia cream cheese, honey, cacao powder, collagen protein, vanilla.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--healthy-chocolate-caramel-candy",
+    "title": "Healthy Chocolate Caramel Candy",
+    "blurb": "Medjool dates, ghee, salt, plus a homemade chocolate layer.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--protein-bar-chewy-chocolate",
+    "title": "Protein Bar Chewy Chocolate",
+    "blurb": "butter, honey, cocoa, PB powder, vanilla, collagen protein.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--protein-chocolate-bars",
+    "title": "Protein Chocolate Bars",
+    "blurb": "cacao butter, coconut oil, cocoa, honey, PB powder, collagen protein.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--white-choc-blocs",
+    "title": "White Choc Blocs",
+    "blurb": "cacao butter, butter, PB powder, honey, collagen protein, rock salt.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--choc-travel-bars",
+    "title": "Choc Travel Bars",
+    "blurb": "Medjool dates, prunes, macadamia nuts, coconut, vanilla, honey, cacao butter, cocoa powder.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--macadamia-protein-bites",
+    "title": "Macadamia Protein Bites",
+    "blurb": "collagen protein, macadamia nuts, honey, coconut oil, vanilla, cacao-butter coating.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--coconut-protein-chews",
+    "title": "Coconut Protein Chews",
+    "blurb": "butter, coconut oil, honey, shredded coconut, vanilla, collagen protein.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--peanut-butter-cheesecake-bites",
+    "title": "Peanut Butter Cheesecake Bites",
+    "blurb": "Philadelphia cream cheese, collagen protein, PB powder, honey, chocolate coating.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--coco-loco-protein-shake",
+    "title": "Coco Loco Protein Shake",
+    "blurb": "collagen protein, coconut cream, coconut water, vanilla, optional honey.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--snappy-oatmeal-cookies",
+    "title": "Snappy Oatmeal Cookies",
+    "blurb": "oats, butter, honey.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--gluten-free-coconut-snaps",
+    "title": "Gluten-Free Coconut Snaps",
+    "blurb": "butter, honey, shredded coconut.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--macadamia-biscuits-ooh-ahh",
+    "title": "Macadamia Biscuits (\"Ooh Ahh\")",
+    "blurb": "raw macadamia nuts, maple syrup, vanilla — dehydrated or slow-baked.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--raw-coconut-cookies-no-bake",
+    "title": "Raw Coconut Cookies, No-Bake",
+    "blurb": "coconut butter, shredded coconut, vanilla, honey.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--crunchy-raw-protein-cookies",
+    "title": "Crunchy Raw Protein Cookies",
+    "blurb": "cacao butter, coconut butter, coconut, collagen protein, PB powder, vanilla, honey, dried blueberries.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--cheesy-chips",
+    "title": "Cheesy Chips",
+    "blurb": "cheddar and Parmesan cheese, baked until crisp.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--lemon-bars-gluten-free-no-bake",
+    "title": "Lemon Bars, Gluten-Free No-Bake",
+    "blurb": "macadamia nuts, shredded coconut, maple syrup, lemon zest/juice, coconut oil, vanilla.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--easy-cheesecake",
+    "title": "Easy Cheesecake",
+    "blurb": "macadamia-nut base (maple syrup), Philadelphia cream cheese filling, coconut cream, vanilla, egg, maple syrup.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--chocolate-cheesecake",
+    "title": "Chocolate Cheesecake",
+    "blurb": "coconut/date/cacao-butter base, cottage-cheese/chocolate filling with hazelnut extract.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--white-chocolate-coconut-slice",
+    "title": "White Chocolate Coconut Slice",
+    "blurb": "macadamia nuts, shredded coconut, collagen protein, vanilla, cacao butter, coconut oil, butter, honey.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--healthy-peppermint-slice",
+    "title": "Healthy Peppermint Slice",
+    "blurb": "coconut/macadamia/peppermint-oil base (maple syrup) plus a chocolate-peppermint topping.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--healthy-white-christmas-slice",
+    "title": "Healthy White Christmas Slice",
+    "blurb": "macadamia nuts, coconut oil, desiccated coconut, maple syrup, vanilla, sultanas, goji berries, pistachio.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--cherry-orange-festive-slice",
+    "title": "Cherry Orange Festive Slice",
+    "blurb": "prunes, macadamia nuts, coconut, goji berries, orange zest, cacao/coconut butter, cherry jam, orange glaze.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--white-chocolate-fruity-bites",
+    "title": "White Chocolate Fruity Bites",
+    "blurb": "cacao butter, coconut oil, coconut butter, butter, honey, prunes, dates, shredded coconut.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-slimbirdy-full-index--macdate-slice-with-coconut-cream-icing",
+    "title": "MacDate Slice with Coconut Cream Icing",
+    "blurb": "macadamia nuts, coconut oil, butter, dates, collagen protein base, with a coconut-cream-gelatin icing.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Slimbirdy",
+    "sourceUrl": "https://slimbirdy.com/ray-peat-recipes",
+    "parentPage": "sources-slimbirdy-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--homemade-ricotta",
+    "title": "Homemade Ricotta",
+    "blurb": "2 qt whole milk, ½ tsp salt, 2½ Tbsp white vinegar or lemon juice. Boil milk with salt, remove from heat, add vinegar/juice, stir 2–3 min until curds form, drain through cheesecloth 3–5 min. Drain overnight for a cream-cheese consistency; keeps 1 week refrigerated.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/homemade-ricotta/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--crustless-mushroom-quiche",
+    "title": "Crustless Mushroom Quiche",
+    "blurb": "1 Tbsp coconut oil, 6 oz shredded cheddar/mozzarella, 6 eggs, ½ tsp salt, 1½ cups half and half, 1 oz grated Parmesan, 2 cups chopped well-cooked mushrooms. Beat eggs with half and half and salt, stir in cheese and mushrooms, pour into a greased pie plate, bake 30 min at 350°F, top with Parmesan, bake 20 more min.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/crustless-mushroom-quiche/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--nixtamalized-tortilla-with-cheese-and-mushrooms",
+    "title": "Nixtamalized Tortilla with Cheese and Mushrooms",
+    "blurb": "2 nixtamalized tortillas, 2 oz hard cheese (Manchego/Comté), ½ cup cooked mushrooms, pinch salt. Submerge tortillas in water 5 min, pat dry, top with cheese, mushrooms, salt, bake at 350°F for 5 min.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/nixtamalized-tortilla-with-cheese-and-mushrooms/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--basic-mushroom-preparation",
+    "title": "Basic Mushroom Preparation",
+    "blurb": "six 8 oz boxes mushrooms, 8 cups water, salt. Quarter and pulse in a food processor, simmer covered 3 hours (2 qt water per 48 oz mushrooms) to remove toxins. Keeps 1 week refrigerated; freeze the broth.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/basic-mushroom-preparation/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--roasted-butternut-squash",
+    "title": "Roasted Butternut Squash",
+    "blurb": "squash, coconut oil, salt, maple syrup. Cube, oil, salt, roast 45 min at 400°F, finish with maple syrup. Best eaten immediately, and only occasionally.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/roasted-butternut-squash/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--carrot-salad",
+    "title": "Carrot Salad",
+    "blurb": "½–1 grated carrot, 1 tsp olive oil, 1 tsp melted coconut oil, ⅛–½ tsp white vinegar, pinch salt, optional ½ tsp cane sugar. Whisk the dressing and combine with the grated carrot. Intended as a daily practice, eaten fresh mid-afternoon — see endotoxin-reduction for the underlying rationale and mains-and-liver-prep for the Danny Roddy variant.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/carrot-salad/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--roasted-potatoes",
+    "title": "Roasted Potatoes",
+    "blurb": "Yukon Gold potatoes, coconut oil or beef/lamb tallow, salt. Cube, parboil 2 min, drain, fry in oil 5 min until crispy, transfer to a hot baking sheet, bake 20–25 min at 425°F. Serve immediately.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/roasted-potatoes/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--delicious-boiled-potatoes",
+    "title": "Delicious Boiled Potatoes",
+    "blurb": "potatoes, butter, ghee. Cook 2–3 hours on low heat (no boil/simmer) to break down fiber, drain, cool, pan-fry in butter and ghee. The reserved potato water can go into soups.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/delicious-boiled-potatoes/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--roasted-vegetables",
+    "title": "Roasted Vegetables",
+    "blurb": "potato, butternut squash, cooked mushrooms, sweet potato, summer/winter squash, coconut oil, salt, pepper, optional onion and garlic. Large chunks, oiled, covered and baked 45 min at 350°F, then uncovered at 425°F for 10 min to reduce liquid. Best served immediately — doesn't reheat well.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/roasted-vegetables/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--preparing-leafy-greens",
+    "title": "Preparing Leafy Greens",
+    "blurb": "spinach, kale, dandelion, beet, turnip, chard, or collards, plus water. Boil 10 min (reserve this mineral-rich first liquid for soups/quiches), then boil the greens 1 hour more in fresh water, discarding the second liquid.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/preparing-leafy-greens/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--bamboo-shoots",
+    "title": "Bamboo Shoots",
+    "blurb": "canned bamboo shoots (no citric acid), water, salt. Boil 2–3 min, drain, blend to desired consistency. Framed as fiber for binding gut fungus/bacteria — see endotoxin-reduction.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/bamboo-shoots/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--orange-julius",
+    "title": "Orange Julius",
+    "blurb": "2 cups fresh strained OJ, 2 cups milk (1% recommended), 2 Tbsp cane sugar, 1 raw pastured egg. Blend until frothy. Add a pinch of baking soda if the milk curdles; sterilize the egg by briefly boiling it in the shell; drink through a straw. See the fuller writeup at breakfast-pancakes-and-drinks.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/orange-julius/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--milk-made-delicious",
+    "title": "Milk Made Delicious",
+    "blurb": "milk plus any of: fresh/frozen fruit, honey/maple syrup/sugar, coffee, chocolate, or ice cream, blended or mixed to taste. The site's target is six 8 oz glasses of milk daily (~1,800mg calcium); it names three Häagen-Dazs flavors as its endorsed ice cream.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/milk-made-delicious/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--milkshake",
+    "title": "Milkshake",
+    "blurb": "4 cups milk, ¼ cup cane sugar, 1½ tsp vanilla, optional 1 Tbsp non-hydrolyzed gelatin, ½–1 cup strained fruit, optional ½ cup ice cream. Blend sugar and milk first, then add vanilla, then fruit or ice cream. Milk is prioritized over ice cream as the more nutritious base.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/milkshake/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--milk-haters-special-milkshake",
+    "title": "Milk Haters Special Milkshake",
+    "blurb": "1½ cups 1% milk plus maple syrup, cane sugar, honey, cinnamon, vanilla, coffee, or cocoa, stirred or blended in. Designed specifically for people who don't like plain milk's taste.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/milk-haters-special-milkshake/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--orangeade",
+    "title": "Orangeade",
+    "blurb": "4 cups fresh strained OJ, 4 cups soda water, 10 Tbsp cane sugar. Dissolve sugar into juice, add soda water, bottle and refrigerate. Pair with protein to keep the sugar load stable.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/orangeade/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--cold-brewed-coffee",
+    "title": "Cold Brewed Coffee",
+    "blurb": "2 cups coarse coffee grounds (French Roast recommended), 6 cups water. Cold-steep 8+ hours, filter, then pour 4 cups of near-boiling water slowly over the grounds, and pass the result through a clean filter a second time to remove sediment. Low-acid, smooth; ½ cup equals roughly one espresso shot.",
+    "category": "snacks-drinks",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/cold-brewed-coffee/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--perfect-boiled-eggs-every-time",
+    "title": "Perfect Boiled Eggs Every Time",
+    "blurb": "eggs, cold water covering by 1 inch. Bring to a boil uncovered, then turn off heat, cover, and let sit: 3 min soft, 6 min medium, 10+ min hard. Shock in cold water before peeling.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/perfect-boiled-eggs-every-time/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--baked-light-custard",
+    "title": "Baked Light Custard",
+    "blurb": "4 eggs, ½ cup cane sugar, pinch salt, 4 cups milk, optional 1 tsp vanilla. Whisk, strain through a fine sieve, portion into 9–10 ramekins in a water bath, bake ~1 hour 25–35 min at 325°F (conventional) or 55 min at 350°F (convection). Keeps 7–10 days refrigerated.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/baked-light-custard/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--melted-egg-cheese-scramble",
+    "title": "Melted Egg Cheese Scramble",
+    "blurb": "1 egg, 1 oz hard cheese, splash of milk, butter, optional salt. Melt cheese with milk in a buttered pan, pour in whisked egg, scramble. Eat immediately, avoid non-stick pans.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/melted-egg-cheese-scramble/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--baked-omelet",
+    "title": "Baked Omelet",
+    "blurb": "1–2 potatoes, 5 eggs, 2 Tbsp milk, 4 oz hard cheese, 1 tsp salt, 2 Tbsp cooked bacon, butter, coconut oil. Grate and pan-fry the potato (or slow-cook it 1–3 hours first), pour whisked egg/milk/cheese over it in the pan, bake ~20 min at 350°F.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/baked-omelet/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--deviled-eggs",
+    "title": "Deviled Eggs",
+    "blurb": "12 hard-boiled eggs, 4 Tbsp melted butter, 2 Tbsp olive oil, 1 Tbsp balsamic vinegar. Mash yolks with the butter/oil/vinegar into a paste, refill the whites. Serve alongside fruit or a starch to balance the meal.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/deviled-eggs/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--easy-bake-egg-cups",
+    "title": "Easy Bake Egg Cups",
+    "blurb": "½ cup shredded Manchego, 8 strips bacon (optional), 4 eggs, salt/pepper, 4 Tbsp half and half, 4 Tbsp grated Parmesan. Layer cheese and bacon in a greased muffin tin, crack an egg over each, top with half and half and Parmesan, bake 20–30 min at 350°F.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/easy-bake-egg-cups/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--french-toast",
+    "title": "French Toast",
+    "blurb": "2 eggs, 2 Tbsp heavy cream, 2 slices sourdough, coconut oil, butter, optional cane sugar/maple syrup/honey. Soak bread ~1 min per side in the egg-cream mixture, fry in coconut oil and butter until golden, hold in a 200°F oven.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/french-toast/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--protein-shake-like-eggnog",
+    "title": "Protein Shake Like Eggnog",
+    "blurb": "1 cup milk, 1 raw egg, 1 Tbsp cane sugar (or honey), pinch salt, optional vanilla. Blend. Sterilize the raw egg the same way as the Orange Julius (whole egg briefly boiled in the shell first).",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/protein-shake-like-eggnog/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--custard-sauce",
+    "title": "Custard Sauce",
+    "blurb": "6 egg yolks (or 3 whole eggs), ½ cup cane sugar, ⅛ tsp salt, 2 cups scalded milk. Temper the eggs with 10–12 spoonfuls of the hot milk before combining, then cook in a double boiler, stirring, until it coats the back of a spoon. Serve over baked fruit, meringues, or apple snow (below).",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/custard-sauce/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--crustless-baked-cheesecake",
+    "title": "Crustless Baked Cheesecake",
+    "blurb": "16 oz cream cheese, ½ cup cane sugar, 3 eggs, ½ tsp vanilla; topping: 1 cup sour cream, 1 tsp vanilla, 3 Tbsp cane sugar. Whip the base, bake 40 min at 325°F, cool, spread the sour-cream topping, chill at least 4 hours (overnight preferred). Keeps up to 10 days.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/crustless-baked-cheesecake/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--orange-jello",
+    "title": "Orange Jello",
+    "blurb": "4 cups fresh strained OJ, 2 Tbsp non-hydrolyzed gelatin, 2 Tbsp cane sugar, optional 2 Tbsp marmalade. Bloom gelatin in 1 cup cold juice, dissolve into the remaining hot sweetened juice, chill 3–4 hours. Any juice but pineapple works. See gelatin-desserts-and-gummies for the wider genre.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/orange-jello/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--chocolate-ricotta-mousse",
+    "title": "Chocolate Ricotta Mousse",
+    "blurb": "2 cups ricotta, 2 tsp cane sugar, ½ cup melted semisweet chocolate (or cocoa powder + extra sugar). Blend, portion into ramekins, chill 1 hour.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/chocolate-ricotta-mousse/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--orange-ricotta-mousse",
+    "title": "Orange Ricotta Mousse",
+    "blurb": "2 qt milk, 1 cup heavy cream, ½ tsp salt, 1 cup fresh OJ, optional marmalade topping. Bring milk/cream/salt to a rolling boil, stir in the OJ, simmer until it curdles, strain through cheesecloth 1 hour (discard the whey), refrigerate the curds. A homemade ricotta-adjacent cheese, not a set custard.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/orange-ricotta-mousse/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--quick-coconut-oil-ice-cream",
+    "title": "Quick Coconut Oil Ice Cream",
+    "blurb": "1 egg + 1 yolk, 1 cup cane sugar, 1 cup coconut oil (heated to 95°F/40°C), 2 cups milk (heated to match), optional coffee/fruit/vanilla/salt. Blend sugar and egg, drizzle in the warm oil while blending, add the warm milk, freeze 6–8 hours, stirring every 3–4 hours. No ice cream machine needed. See ice-cream and community-ice-cream-variants.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/quick-coconut-oil-ice-cream/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--lemon-gummy-squares",
+    "title": "Lemon Gummy Squares",
+    "blurb": "1 cup water, ½ cup non-hydrolyzed gelatin, 1 cup cane sugar, ¼ cup OJ, ½ lemon (juiced). Bloom gelatin, gently boil the sugar/juice mixture until clear, combine, chill 12 hours in a wetted glass dish, cut into squares (dust with sugar to de-stick). Orange juice can be swapped for grape juice.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/lemon-gummy-squares/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--apple-snow",
+    "title": "Apple Snow",
+    "blurb": "2 egg whites, cold apple purée, custard-sauce. Beat whites to stiff peaks, fold in the cold purée, top with custard sauce. Eat immediately.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/apple-snow/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--cookies",
+    "title": "Cookies",
+    "blurb": "1 stick butter, 3 cups powdered milk (or oat bran/oat flour), ½ cup raisins, 1 cup cane sugar, 3 egg yolks, 1 tsp vanilla, ½ tsp salt. Cream yolks and sugar, add melted butter, fold in the powdered milk/raisins, bake 10 min at 375°F.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/cookies/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--marshmallows",
+    "title": "Marshmallows",
+    "blurb": "2½ Tbsp non-hydrolyzed gelatin, ½ cup water (bloom) + ½ cup water (syrup), 2 cups cane sugar, powdered sugar for dusting. Cook the sugar syrup to 220°F (soft-ball), pour into the bloomed gelatin, whip ~5 minutes until it forms drag-lines and stiffens, spread in a sugar-dusted pan, rest up to 12 hours, cut and re-dust. Substitute strong black coffee for the water for a coffee-flavored variant.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/marshmallows/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--hollandaise-sauce",
+    "title": "Hollandaise Sauce",
+    "blurb": "3 egg yolks, 2½ Tbsp lemon juice, 1 stick melted butter, pinch salt, ½ cup boiling water. Blend yolks, juice, butter, salt, and boiling water, then cook 10 minutes in a double boiler, stirring, without letting it boil.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/hollandaise-sauce/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--homemade-mayonnaise",
+    "title": "Homemade Mayonnaise",
+    "blurb": "2 whole eggs + 1 extra yolk (room temp), 2 Tbsp lemon juice, 1 tsp salt, 1–1½ cups olive oil. Blend the eggs, juice, and salt, then add the oil drop by drop on low speed until it emulsifies, then in a slow drizzle. Patience is the entire technique — added too fast, it won't thicken. Thinner than commercial mayo; keeps 2 weeks refrigerated.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/homemade-mayonnaise/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--chocolate-sauce",
+    "title": "Chocolate Sauce",
+    "blurb": "1 oz bitter chocolate, ¾ cup water, ¾ cup cane sugar, pinch salt. Melt the chocolate into the water on low heat, add sugar and salt, stir until thickened. Not recommended for the chocolate-sensitive.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/chocolate-sauce/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--fruit-sauce",
+    "title": "Fruit Sauce",
+    "blurb": "2–4 pints raspberries/blackberries/strawberries/blueberries, ½–1 cup cane sugar, 2–4 Tbsp water. Cook until the berries break down, push through cheesecloth to remove seeds (the site notes seeds \"can be disruptive to digestion\"). Keeps 2–3 weeks refrigerated.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/fruit-sauce/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--new-england-clam-chowder",
+    "title": "New England Clam Chowder",
+    "blurb": "2 cups clams with juice, 1 potato, 3 cups milk, salt, 1 cup half and half, butter, optional coconut oil/onion. Simmer potato in 2 cups milk until tender, add the rest of the milk/cream, butter, then the clams and juice, simmer until the flavors meld.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/new-england-clam-chowder/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--oyster-stew",
+    "title": "Oyster Stew",
+    "blurb": "6 cups milk, 1 qt fresh oysters, ½ cup butter, 1½ tsp salt, optional celery salt. Scald the milk, add oysters and cook ~5 min until the edges curl, stir in butter, season.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/oyster-stew/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--oysters",
+    "title": "Oysters",
+    "blurb": "fresh oysters, boiling water. Boil just until the shells begin to open (watch closely, under 5 min), pry open by hand or with a knife from the hinge end.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/oysters/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--codfish-cakes",
+    "title": "Codfish Cakes",
+    "blurb": "1 lb cod, 2 potatoes, butter, ½ cup grated Parmesan, 2 eggs, salt. Cook the cod and potatoes separately, cool, mash and combine with the Parmesan and beaten egg, form patties, fry in butter until golden. Serve with the homemade mayonnaise above.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/codfish-cakes/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--grilled-calamari",
+    "title": "Grilled Calamari",
+    "blurb": "squid, olive oil, salt, pepper, lemon juice. Sauté briefly in butter first, cut shallow slits in the body to stop it curling, grill about a minute per side (the slits open into a \"rooster's crest\" when done), finish with oil, salt, pepper, lemon.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/grilled-calamari/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--sautéed-halibut",
+    "title": "Sautéed Halibut",
+    "blurb": "halibut, 1 tsp–1 Tbsp butter. Cook on medium-low until it flakes with a fork. Works for cod or flounder too.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/sauteed-halibut/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--crock-pot-beef-stew",
+    "title": "Crock-Pot Beef Stew",
+    "blurb": "2 lb stew beef, 4 red potatoes, coconut oil or butter, salt, pepper, optional 3 Tbsp non-hydrolyzed gelatin, minced garlic. Layer potatoes then meat in the crock-pot, drizzle with oil, add remaining ingredients, cook 6 hours on low.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/crock-pot-beef-stew/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--winter-beef-stew",
+    "title": "Winter Beef Stew",
+    "blurb": "3–4 lb stew beef, salt, pepper, coconut oil and butter, 1–2 qt beef stock, carrots, potatoes, bay leaves, rosemary, thyme. Brown the meat, deglaze with stock, simmer 1½ hours, add vegetables, cook 30 more minutes. Thicken with bloomed gelatin, butter, or cream. A spring variant swaps in lamb with new potatoes, zucchini, turnips, and onions.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/winter-beef-stew/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--simple-liver-pâté",
+    "title": "Simple Liver Pâté",
+    "blurb": "1 lb calves' or chicken liver, 4 Tbsp butter, 2 hard-boiled eggs, 1 cup beef broth, salt, optional chopped onion. Sauté the onion, then cook the liver \"until slightly pink in the middle — DO NOT OVERCOOK\" (it turns tough and unpleasant if overcooked), blend everything together. Keeps 1 week refrigerated.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/simple-liver-pate/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--sautéed-liver",
+    "title": "Sautéed Liver",
+    "blurb": "liver, butter, broth, salt. Sauté the liver in butter to preference, remove, deglaze the pan with broth into a sauce, pour over the liver.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/sauteed-liver/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--calves-liver-gravy",
+    "title": "Calves Liver Gravy",
+    "blurb": "2–4 oz calves' liver, 3 Tbsp butter, 1–2 cups beef broth. Cook the liver 2–3 min per side leaving it slightly rare, remove, build a pan gravy from the broth and browned bits, finish with butter and optionally 1–2 Tbsp bloomed gelatin for extra body. Serve immediately, doesn't keep well.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/calves-liver-gravy/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--bacon-preparation",
+    "title": "Bacon Preparation",
+    "blurb": "1 lb bacon, coconut oil. Cook the bacon most of the way through in its own fat, blot, discard that fat, then finish cooking in coconut oil and blot again — a deliberate swap of most of the pig-fat frying medium for a more favorable saturated fat partway through cooking. The site's framing: bacon fat carries whatever PUFA was in the pig's feed, so bacon itself is treated as a condiment, not a protein source.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/bacon-preparation/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--meatloaf-with-sun-dried-tomatoes",
+    "title": "Meatloaf with Sun-Dried Tomatoes",
+    "blurb": "2 oz sun-dried tomatoes, onion, bell pepper, coconut oil or butter, 1 lb grass-fed beef, 6 oz shredded mozzarella, 2 eggs, garlic, 1 slice sourdough (softened in milk), basil, oregano, thyme, salt. Combine, press into a loaf pan, bake 1 hour at 350°F. Flagged as suited to strong-digestion readers without many sensitivities; freezes well.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/meatloaf-with-sun-dried-tomatoes/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--chicken-fricassee",
+    "title": "Chicken Fricassee",
+    "blurb": "1 whole chicken, 10–12 chicken necks and feet, potatoes, butter, cream, egg yolks, 2–3 Tbsp non-hydrolyzed gelatin. Brown and simmer the chicken with the necks/feet for stock, chill the stock overnight and skim the fat, thicken the reheated stock with gelatin and tempered egg yolks, warm the chicken through in the sauce, finish with cream; mash the potatoes with butter and cream on the side.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/chicken-fricassee/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--shrimp-bake",
+    "title": "Shrimp Bake",
+    "blurb": "1 lb raw shrimp, ½ cup butter, ¼ cup grated Parmesan, salt, lemon juice. Arrange thoroughly-defrosted shrimp in a baking dish, top with the butter/Parmesan/salt/lemon mixture, bake ~25 min at 325°F. The site stresses fully defrosting the shrimp first or the dish turns watery.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/shrimp-bake/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--mushroom-egg-drop-soup",
+    "title": "Mushroom Egg Drop Soup",
+    "blurb": "1–2 eggs, 3–4 cups chicken stock, 1 cup cooked mushrooms, salt, optional grated Parmesan and pepper. Bring the stock and mushrooms to a boil, drizzle in whisked egg while stirring to form ribbons, simmer 2–3 min. Alternative: crack a whole egg in for a poached effect.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/mushroom-egg-drop-soup/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--cream-of-potato-soup",
+    "title": "Cream of Potato Soup",
+    "blurb": "1 potato, 2 cups water, salt, 1 cup milk, 1 cup half and half, butter, optional coconut oil and onion. Cook the potato and onion in water until tender, add milk and cream, finish with butter. Leftover fish or clams can be stirred in for a quick clam-chowder riff.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/cream-of-potato-soup/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--tomato-mozzarella-salad",
+    "title": "Tomato & Mozzarella Salad",
+    "blurb": "olive oil, tomatoes, fresh mozzarella, salt, pepper, optional garlic-infused oil, basil, parsley. Slice and alternate tomato and cheese on a platter, drizzle with the (optionally garlic-infused) oil, season.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/tomato-mozzarella-salad/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--roasted-salad",
+    "title": "Roasted Salad",
+    "blurb": "cucumber, tomato, yellow pepper, lemon juice, olive oil, salt, cubed mozzarella. Toss the chopped vegetables with oil and lemon, add the cheese, season. Can stand alone as a meal with generous mozzarella.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/roasted-salad/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--simple-vinaigrette-dressing",
+    "title": "Simple Vinaigrette Dressing",
+    "blurb": "2 Tbsp olive oil, 2 Tbsp melted coconut oil, 1 Tbsp cane sugar, 2 Tbsp cider or white vinegar, salt, optional pepper. Whisk together. Pairs with the carrot salad above; keeps several days unrefrigerated.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/simple-vinaigrette-dressing/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--tomato-aspic-salad",
+    "title": "Tomato Aspic Salad",
+    "blurb": "1 Tbsp non-hydrolyzed gelatin, 1 cup homemade stock, 1 cup fresh tomato juice (seeds removed), shredded carrot; dressing of balsamic vinegar, melted coconut oil, olive oil, salt. Bloom gelatin in cold stock, dissolve with hot stock, add the tomato juice and dressing components, set in ramekins, unmold onto shredded carrot and drizzle with the dressing.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/tomato-aspic-salad/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--fruit-salad",
+    "title": "Fruit Salad",
+    "blurb": "a mix of ripe stone and tropical fruit (apples, apricots, cherimoyas, cherries, clementines, guavas, mandarins, nectarines, oranges, papayas, passionfruit, peaches, persimmons, plums, watermelon, sapotes, litchis, ripe pears, grapes), sugar to taste. The site deliberately excludes bananas (too starchy), berries/kiwi/pomegranate/figs (seeds), mango (allergen risk), melon (mold risk), and pineapple (serotonin concern).",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/fruit-salad/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--meat-with-mushrooms",
+    "title": "Meat with Mushrooms",
+    "blurb": "organ meat, shellfish, or muscle meat; equal parts butter and coconut oil; prepared mushrooms (see Basic Mushroom Preparation above); salt. Cook the meat in the oil blend, fold in the mushrooms. A simple template rather than a fixed recipe.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/meat-with-mushrooms/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--fresh-fruit-jam",
+    "title": "Fresh Fruit Jam",
+    "blurb": "ripe peaches/apricots/nectarines/plums, cane sugar (1–2 tsp per cup fruit), a little water. Blanch and peel the fruit, slice, cook down about an hour with sugar and a little water, mash or blend to taste.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/fresh-fruit-jam/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--marmalade",
+    "title": "Marmalade",
+    "blurb": "11 navel oranges, 3 cups cane sugar, water. Juice the oranges (drink the juice separately), soak the peel strips overnight, simmer the peel 4 hours, add sugar, simmer 2–4 more hours until syrupy. Two-day process; sweetness is adjustable to taste.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/marmalade/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--gelatinous-stock",
+    "title": "Gelatinous Stock",
+    "blurb": "6–8 lb beef oxtail/knee joints, lamb necks, or chicken/turkey carcass with necks/wings/feet; water to cover; optional lemon juice or vinegar; salt. Simmer covered 2–4 hours, skimming scum, strain, chill until the fat solidifies and can be scraped off, then freeze in portions (ice cube trays work well). A daily ¼–½ cup salted is the suggested use, echoing bone-broth-preparation.",
+    "category": "mains",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/gelatinous-stock/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--oat-bran-cereal",
+    "title": "Oat Bran Cereal",
+    "blurb": "⅓ cup oat bran, 1 cup water, pinch salt. Cook on low-medium, stirring, to the desired texture; serve with milk/cream and a sweetener.",
+    "category": "breakfast",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/oat-bran-cereal/",
+    "parentPage": "sources-contra-diet-full-index"
+  },
+  {
+    "id": "sources-contra-diet-full-index--candy-sugar-balls",
+    "title": "Candy Sugar Balls",
+    "blurb": "2 cups powdered milk, 1 cup cane sugar, 3–6 Tbsp liquid (coffee, OJ, or water). Combine into a soft, non-sticky dough, roll into spheres, air-dry on wax paper. The site cautions that incompletely dissolved powdered milk is harder to digest — worth noting alongside ray-peat-pancakes's own anti-caking-agent caution.",
+    "category": "desserts",
+    "tier": "source-index",
+    "sourceHub": "Contra Diet",
+    "sourceUrl": "http://www.contradiet.com/cook-book/candy-sugar-balls/",
+    "parentPage": "sources-contra-diet-full-index"
+  }
+]

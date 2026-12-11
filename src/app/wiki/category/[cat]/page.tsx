@@ -1,8 +1,15 @@
 "use client";
 
-import { useState, useEffect, use } from "react";
+import { Suspense, use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { WikiNav, WikiFooter } from "@/components/WikiChrome";
+import { useRouter, useSearchParams } from "next/navigation";
+import { EditorialShell } from "@/components/EditorialShell";
+import {
+  WIKI_CATEGORIES,
+  cleanTitleText,
+  cleanTldrText,
+  formatTopicLabel,
+} from "@/lib/navData";
 
 interface WikiArticleSummary {
   slug: string;
@@ -16,158 +23,252 @@ interface WikiArticleSummary {
   wordCount?: number;
 }
 
-const CATEGORIES = [
-  { key: "substances", label: "Substances", cls: "cat-substances", desc: "Atomic entities in Peat's framework — foods, fats, hormones, vitamins, minerals, drugs, amino acids, beverages. The densest category, and where most of the encyclopedia eventually routes." },
-  { key: "concepts", label: "Concepts", cls: "cat-concepts", desc: "Frameworks for thinking: bioenergetics, stress, energy, structure." },
-  { key: "conditions", label: "Conditions", cls: "cat-conditions", desc: "States you can have — and how the energy framework reads them." },
-  { key: "mechanisms", label: "Mechanisms", cls: "cat-mechanisms", desc: "Processes and pathways: how the biology actually moves." },
-  { key: "people", label: "People", cls: "cat-people", desc: "The researchers Peat built on — Barnes, Ling, Warburg, Selye." },
-  { key: "protocols", label: "Protocols", cls: "cat-protocols", desc: "Actionable frameworks: what to actually do, and when." },
-  { key: "practices", label: "Practices", cls: "cat-practices", desc: "Daily and weekly routines that move the needle." },
-  { key: "articles", label: "Articles", cls: "cat-articles", desc: "Narrative synthesis across entities — where Peat's positions evolved." },
-];
-
 function topCat(a: WikiArticleSummary): string {
   return a.slug.includes("/") ? a.slug.split("/")[0].toLowerCase() : "";
 }
+
 function subCat(a: WikiArticleSummary): string | null {
   const parts = a.slug.split("/");
   return parts.length >= 3 ? parts[1].toLowerCase() : null;
 }
 
-type SortKey = "words" | "alpha" | "confidence";
+type SortKey = "alpha" | "depth";
 
-export default function CategoryPage({ params }: { params: Promise<{ cat: string }> }) {
-  const { cat } = use(params);
-  const meta = CATEGORIES.find((c) => c.key === cat) || CATEGORIES[CATEGORIES.length - 1];
+function CategoryContent({ cat }: { cat: string }) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const urlTopic = searchParams.get("topic");
+
+  const meta =
+    WIKI_CATEGORIES.find((c) => c.key === cat) ||
+    WIKI_CATEGORIES[WIKI_CATEGORIES.length - 1];
 
   const [all, setAll] = useState<WikiArticleSummary[]>([]);
   const [loading, setLoading] = useState(true);
-  const [sub, setSub] = useState<string | null>(null);
-  const [sort, setSort] = useState<SortKey>("words");
+  const [sub, setSub] = useState<string | null>(urlTopic);
+  const [filterText, setFilterText] = useState("");
+  const [sort, setSort] = useState<SortKey>("alpha");
+
+  useEffect(() => {
+    setSub(urlTopic);
+  }, [urlTopic, cat]);
+
+  useEffect(() => {
+    setFilterText("");
+  }, [cat]);
 
   useEffect(() => {
     fetch("/api/wiki/index")
       .then((r) => r.json())
-      .then((d) => { setAll(d.articles || []); setLoading(false); })
+      .then((d) => {
+        setAll(d.articles || []);
+        setLoading(false);
+      })
       .catch(() => setLoading(false));
   }, []);
 
-  const counts: Record<string, number> = {};
-  for (const a of all) { const c = topCat(a); counts[c] = (counts[c] || 0) + 1; }
+  const inCat = useMemo(() => all.filter((a) => topCat(a) === cat), [all, cat]);
 
-  const inCat = all.filter((a) => topCat(a) === cat);
-  const subCounts: Record<string, number> = {};
-  for (const a of inCat) { const s = subCat(a); if (s) subCounts[s] = (subCounts[s] || 0) + 1; }
-  const subs = Object.entries(subCounts).sort((a, b) => b[1] - a[1]);
+  const subs = useMemo(() => {
+    const subCounts: Record<string, number> = {};
+    for (const a of inCat) {
+      const s = subCat(a);
+      if (s) subCounts[s] = (subCounts[s] || 0) + 1;
+    }
+    return Object.entries(subCounts).sort((a, b) => a[0].localeCompare(b[0]));
+  }, [inCat]);
 
-  const rows = inCat
-    .filter((a) => !sub || subCat(a) === sub)
-    .sort((a, b) => {
-      if (sort === "alpha") return a.title.localeCompare(b.title);
-      if (sort === "confidence") return (a.confidence || "z").localeCompare(b.confidence || "z");
-      return (b.wordCount || 0) - (a.wordCount || 0);
-    });
+  const rows = useMemo(() => {
+    const q = filterText.trim().toLowerCase();
+    return inCat
+      .filter((a) => !sub || subCat(a) === sub)
+      .filter(
+        (a) =>
+          !q ||
+          a.title.toLowerCase().includes(q) ||
+          (a.tldr && a.tldr.toLowerCase().includes(q))
+      )
+      .sort((a, b) => {
+        if (sort === "depth") return (b.wordCount || 0) - (a.wordCount || 0);
+        return a.title.localeCompare(b.title);
+      });
+  }, [inCat, sub, filterText, sort]);
 
-  const totalWords = inCat.reduce((n, a) => n + (a.wordCount || 0), 0);
-  const reviewed = inCat.filter((a) => a.explored).length;
+  const selectTopic = (nextTopic: string | null) => {
+    setSub(nextTopic);
+    router.replace(
+      nextTopic ? `/wiki/category/${cat}?topic=${encodeURIComponent(nextTopic)}` : `/wiki/category/${cat}`,
+      { scroll: false }
+    );
+  };
 
   return (
-    <div style={{ background: "#e8e4d8", minHeight: "100vh" }}>
-      <div className="page">
-        <WikiNav active="wiki" />
-        <div className="grid-2col">
-          {/* Sidebar */}
-          <aside className="side">
-            <div className="head">Browse</div>
-            <Link href="/wiki" className="link">Home</Link>
-            <div className="head">Categories</div>
-            {CATEGORIES.filter((c) => counts[c.key]).map((c) => (
-              <Link key={c.key} href={`/wiki/category/${c.key}`} className={`link${c.key === cat ? " active" : ""}`}>
-                <span className={`cat-dot ${c.cls}`} />
-                {c.label}
-                <span className="count">{counts[c.key]}</span>
-              </Link>
-            ))}
-            {subs.length > 0 && (
-              <>
-                <div className="head">{meta.label} · Subcategories</div>
-                {subs.map(([s, n]) => (
-                  <button key={s} className={`link${sub === s ? " active" : ""}`} style={{ width: "100%", textAlign: "left", background: "none", cursor: "pointer" }} onClick={() => setSub(sub === s ? null : s)}>
-                    {s}
-                    <span className="count">{n}</span>
-                  </button>
-                ))}
-              </>
-            )}
-          </aside>
+    <div className="w-full max-w-[1440px] px-5 py-6 sm:px-8 sm:py-8 xl:px-10">
+      {/* Breadcrumb & Heading */}
+      <nav aria-label="Breadcrumb" className="font-body text-xs text-[#6e6a62]">
+        <Link href="/" className="hover:text-[#141413] hover:underline">
+          Ray Peat Encyclopedia
+        </Link>
+        <span className="mx-2">/</span>
+        {sub ? (
+          <>
+            <button
+              type="button"
+              onClick={() => selectTopic(null)}
+              className="cursor-pointer hover:text-[#141413] hover:underline"
+            >
+              {meta.label}
+            </button>
+            <span className="mx-2">/</span>
+            <span className="font-medium text-[#141413]">{formatTopicLabel(sub)}</span>
+          </>
+        ) : (
+          <span className="font-medium text-[#141413]">{meta.label}</span>
+        )}
+      </nav>
 
-          {/* Main */}
-          <div className="content">
-            <div className="article-cat-row">
-              <span className={`cat-tag ${meta.cls}`}>{meta.label} · {inCat.length}</span>
-            </div>
-            <h1 className="page-title" style={{ fontSize: 48 }}>{meta.label}</h1>
-            <p className="lede" style={{ maxWidth: 720 }}>{meta.desc}</p>
+      <div className="mt-3 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h1 className="editorial-h1 text-[#141413]">
+            {sub ? `${meta.label}: ${formatTopicLabel(sub)}` : meta.label}
+          </h1>
+          <p className="editorial-prose mt-1.5 text-sm sm:text-base">{meta.desc}</p>
+        </div>
+        <Link href="/ask" className="win-btn self-start px-3.5 py-2 text-xs font-medium lg:self-auto">
+          Ask Peat Mail →
+        </Link>
+      </div>
 
-            <div className="row-tight mono" style={{ gap: 22, flexWrap: "wrap", marginBottom: 18 }}>
-              <span><strong style={{ color: "var(--ink)" }}>{inCat.length}</strong> entries</span>
-              {subs.length > 0 && <span><strong style={{ color: "var(--ink)" }}>{subs.length}</strong> subcategories</span>}
-              <span><strong style={{ color: "var(--ink)" }}>~{totalWords.toLocaleString()}</strong> words</span>
-              <span><strong style={{ color: "var(--ink)" }}>{reviewed}</strong> reviewed</span>
-            </div>
+      {/* Controls Bar */}
+      <div className="win-panel !bg-[#f0ece2] mt-6 p-4 space-y-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <label htmlFor="category-filter" className="sr-only">
+            Filter entries in {meta.label}
+          </label>
+          <input
+            id="category-filter"
+            type="search"
+            value={filterText}
+            onChange={(e) => setFilterText(e.target.value)}
+            placeholder={`Filter ${meta.label.toLowerCase()}...`}
+            className="win-sunken h-10 w-full px-3.5 font-body text-sm text-[#141413] placeholder:text-[#6e6a62] sm:max-w-sm"
+          />
 
-            {subs.length > 0 && (
-              <div className="tabs">
-                <button className={`tab${!sub ? " active" : ""}`} onClick={() => setSub(null)}>All · {inCat.length}</button>
-                {subs.map(([s, n]) => (
-                  <button key={s} className={`tab${sub === s ? " active" : ""}`} onClick={() => setSub(s)}>{s} {n}</button>
-                ))}
-              </div>
-            )}
-
-            <div className="spread" style={{ marginBottom: 10 }}>
-              <span className="mono">{rows.length} entries</span>
-              <span className="mono">
-                sort:{" "}
-                {(["words", "alpha", "confidence"] as SortKey[]).map((k) => (
-                  <button key={k} className="btn" style={{ marginLeft: 6, padding: "3px 8px", boxShadow: sort === k ? "2px 2px 0 var(--ink)" : "none", background: sort === k ? "var(--yellow)" : "var(--paper)" }} onClick={() => setSort(k)}>
-                    {k === "words" ? "Word count" : k === "alpha" ? "A–Z" : "Confidence"}
-                  </button>
-                ))}
-              </span>
-            </div>
-
-            {loading ? (
-              <p className="mono">Loading…</p>
-            ) : (
-              <table className="entry-table">
-                <thead>
-                  <tr>
-                    <th style={{ width: 180 }}>Slug</th>
-                    <th>One-line blurb</th>
-                    <th style={{ width: 60, textAlign: "right" }}>Words</th>
-                    <th style={{ width: 90 }}>Confidence</th>
-                    <th style={{ width: 70 }}>Reviewed</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((a) => (
-                    <tr key={a.slug}>
-                      <td><Link href={`/wiki/${a.slug}`} className="slug wl" style={{ textDecoration: "none" }}>{a.slug.split("/").pop()}</Link></td>
-                      <td className="blurb">{a.tldr || ""}</td>
-                      <td className="wc">{a.wordCount ? a.wordCount.toLocaleString() : "—"}</td>
-                      <td className="conf">{a.confidence || "—"}</td>
-                      <td><span className="badge-explored">{a.explored ? "✓" : "—"}</span></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
+          <div className="flex shrink-0 items-center gap-2 font-body text-xs whitespace-nowrap">
+            <span className="text-[#6e6a62]">Sort:</span>
+            <button
+              type="button"
+              onClick={() => setSort("alpha")}
+              className={
+                sort === "alpha"
+                  ? "win-btn-navy px-3 py-1.5 text-xs font-semibold"
+                  : "win-btn px-3 py-1.5 text-xs"
+              }
+            >
+              A-Z
+            </button>
+            <button
+              type="button"
+              onClick={() => setSort("depth")}
+              className={
+                sort === "depth"
+                  ? "win-btn-navy px-3 py-1.5 text-xs font-semibold"
+                  : "win-btn px-3 py-1.5 text-xs"
+              }
+            >
+              Depth
+            </button>
           </div>
         </div>
-        <WikiFooter />
+
+        {subs.length > 0 ? (
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            <button
+              type="button"
+              onClick={() => selectTopic(null)}
+              className={
+                !sub
+                  ? "win-btn-navy px-3 py-1 text-xs font-semibold"
+                  : "win-btn px-3 py-1 text-xs"
+              }
+            >
+              All topics
+            </button>
+            {subs.map(([s]) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => selectTopic(sub === s ? null : s)}
+                className={
+                  sub === s
+                    ? "win-btn-navy px-3 py-1 text-xs font-semibold"
+                    : "win-btn px-3 py-1 text-xs"
+                }
+              >
+                {formatTopicLabel(s)}
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
+
+      {/* 3-Column Dense Directory */}
+      <div className="mt-8">
+        {loading ? (
+          <p className="font-body text-sm text-[#6e6a62]">Loading entries...</p>
+        ) : rows.length === 0 ? (
+          <p className="font-body text-sm text-[#6e6a62]">No matching entries.</p>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {rows.map((a) => {
+              const topic = subCat(a);
+              return (
+                <Link
+                  key={a.slug}
+                  href={`/wiki/${a.slug}`}
+                  className="win-panel group flex flex-col justify-between p-4 transition-colors hover:bg-[#f6f3eb]"
+                >
+                  <div>
+                    {topic ? (
+                      <div className="font-body text-[11px] font-semibold uppercase tracking-wider text-[#6e6a62]">
+                        {formatTopicLabel(topic)}
+                      </div>
+                    ) : null}
+                    <h2 className="mt-1 font-serif text-lg font-medium leading-6 text-[#141413] group-hover:text-[#1d3557] group-hover:underline group-hover:underline-offset-4">
+                      {cleanTitleText(a.title)}
+                    </h2>
+                    {a.tldr ? (
+                      <p className="mt-1.5 line-clamp-3 font-body text-xs leading-5 text-[#45433e]">
+                        {cleanTldrText(a.tldr)}
+                      </p>
+                    ) : null}
+                  </div>
+                  <div className="mt-3 pt-1 font-body text-xs font-medium text-[#1d3557]">
+                    Read entry →
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
+  );
+}
+
+export default function CategoryPage({ params }: { params: Promise<{ cat: string }> }) {
+  const { cat } = use(params);
+  return (
+    <EditorialShell>
+      <Suspense
+        fallback={
+          <div className="w-full max-w-[1440px] px-5 py-12 sm:px-8 xl:px-10 font-body text-sm text-[#6e6a62]">
+            Loading directory...
+          </div>
+        }
+      >
+        <CategoryContent cat={cat} />
+      </Suspense>
+    </EditorialShell>
   );
 }

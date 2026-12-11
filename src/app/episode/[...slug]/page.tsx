@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef, use } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { EditorialShell } from "@/components/EditorialShell";
 import { getShow } from "@/data/shows";
 
 interface EpisodeWithTranscript {
@@ -31,14 +32,12 @@ function parseTranscript(markdown: string): TranscriptBlock[] {
   let inFrontmatter = false;
 
   for (const line of lines) {
-    // Skip YAML frontmatter
     if (line.trim() === "---") {
       inFrontmatter = !inFrontmatter;
       continue;
     }
     if (inFrontmatter) continue;
 
-    // Section headers
     if (line.startsWith("## ")) {
       if (currentParagraph.length > 0) {
         blocks.push({ type: "paragraph", content: currentParagraph.join(" ") });
@@ -48,10 +47,8 @@ function parseTranscript(markdown: string): TranscriptBlock[] {
       continue;
     }
 
-    // Skip h1 headers (title)
     if (line.startsWith("# ")) continue;
 
-    // Speaker labels (bold at start of line)
     const speakerMatch = line.match(/^\*\*([^*]+)\*\*:?\s*(.*)/);
     if (speakerMatch) {
       if (currentParagraph.length > 0) {
@@ -66,7 +63,6 @@ function parseTranscript(markdown: string): TranscriptBlock[] {
       continue;
     }
 
-    // Empty lines end paragraphs
     if (line.trim() === "") {
       if (currentParagraph.length > 0) {
         blocks.push({ type: "paragraph", content: currentParagraph.join(" ") });
@@ -75,11 +71,9 @@ function parseTranscript(markdown: string): TranscriptBlock[] {
       continue;
     }
 
-    // Accumulate paragraph text
     currentParagraph.push(line.trim());
   }
 
-  // Don't forget the last paragraph
   if (currentParagraph.length > 0) {
     blocks.push({ type: "paragraph", content: currentParagraph.join(" ") });
   }
@@ -88,24 +82,15 @@ function parseTranscript(markdown: string): TranscriptBlock[] {
 }
 
 function getSpeakerClass(speaker: string): string {
-  const lowerSpeaker = speaker.toLowerCase();
-  if (lowerSpeaker.includes("peat") || lowerSpeaker.includes("ray")) {
-    return "speaker-peat";
+  const lower = speaker.toLowerCase();
+  if (lower.includes("peat") || lower.includes("ray")) {
+    return "speaker-label speaker-peat";
   }
-  if (
-    lowerSpeaker.includes("andrew") ||
-    lowerSpeaker.includes("sarah") ||
-    lowerSpeaker.includes("danny") ||
-    lowerSpeaker.includes("host") ||
-    lowerSpeaker.includes("patrick") ||
-    lowerSpeaker.includes("john")
-  ) {
-    return "speaker-host";
-  }
-  return "speaker-caller";
+  return "speaker-label speaker-host";
 }
 
 function formatTime(seconds: number): string {
+  if (!seconds || isNaN(seconds)) return "0:00";
   const mins = Math.floor(seconds / 60);
   const secs = Math.floor(seconds % 60);
   return `${mins}:${secs.toString().padStart(2, "0")}`;
@@ -117,13 +102,12 @@ export default function EpisodePage({
   params: Promise<{ slug: string[] }>;
 }) {
   const { slug: slugParts } = use(params);
-  const slug = slugParts.join("/"); // Reconstruct the full slug path
+  const slug = slugParts.join("/");
   const [episode, setEpisode] = useState<EpisodeWithTranscript | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showRawTranscript, setShowRawTranscript] = useState(false);
 
-  // Audio player state
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -146,7 +130,6 @@ export default function EpisodePage({
       });
   }, [slug]);
 
-  // Audio event handlers
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -174,11 +157,8 @@ export default function EpisodePage({
 
   const togglePlay = () => {
     if (!audioRef.current) return;
-    if (isPlaying) {
-      audioRef.current.pause();
-    } else {
-      audioRef.current.play();
-    }
+    if (isPlaying) audioRef.current.pause();
+    else audioRef.current.play();
   };
 
   const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -191,206 +171,90 @@ export default function EpisodePage({
 
   const handlePlaybackRateChange = () => {
     const rates = [1, 1.25, 1.5, 1.75, 2];
-    const currentIndex = rates.indexOf(playbackRate);
-    const nextRate = rates[(currentIndex + 1) % rates.length];
+    const nextRate = rates[(rates.indexOf(playbackRate) + 1) % rates.length];
     setPlaybackRate(nextRate);
-    if (audioRef.current) {
-      audioRef.current.playbackRate = nextRate;
-    }
-  };
-
-  const skip = (seconds: number) => {
-    if (audioRef.current) {
-      audioRef.current.currentTime = Math.max(
-        0,
-        Math.min(duration, currentTime + seconds)
-      );
-    }
+    if (audioRef.current) audioRef.current.playbackRate = nextRate;
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <span className="material-symbols-outlined text-5xl text-ink animate-spin">
-            progress_activity
-          </span>
-          <p className="mt-4 font-mono text-sm text-ink-muted">
-            Loading episode...
-          </p>
+      <EditorialShell>
+        <div className="w-full max-w-[1320px] px-5 py-12 sm:px-8 xl:px-10 font-body text-sm text-[#6e6a62]">
+          Loading episode...
         </div>
-      </div>
+      </EditorialShell>
     );
   }
 
   if (error || !episode) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <span className="material-symbols-outlined text-5xl text-accent">
-            error
-          </span>
-          <h2 className="font-serif text-2xl mt-4">Episode Not Found</h2>
-          <p className="text-ink-muted mt-2">{error || "Unable to load episode"}</p>
-          <Link
-            href="/podcasts"
-            className="btn-primary mt-6 inline-flex"
-          >
-            Back to Archive
+      <EditorialShell>
+        <div className="w-full max-w-[1320px] px-5 py-12 sm:px-8 xl:px-10">
+          <h1 className="editorial-h1 text-[#141413]">Episode not found</h1>
+          <p className="editorial-prose mt-3">{error || "Unable to load episode."}</p>
+          <Link href="/podcasts" className="win-btn mt-6 px-4 py-2 text-xs font-medium">
+            ← All interviews
           </Link>
         </div>
-      </div>
+      </EditorialShell>
     );
   }
 
   const showInfo = getShow(episode.show);
-  const activeTranscript = showRawTranscript && episode.rawTranscript
-    ? episode.rawTranscript
-    : episode.transcript;
+  const activeTranscript =
+    showRawTranscript && episode.rawTranscript ? episode.rawTranscript : episode.transcript;
   const transcriptBlocks = parseTranscript(activeTranscript);
-  const formattedDate = episode.date
-    ? new Date(episode.date).toLocaleDateString("en-US", {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : null;
+  const formattedDate =
+    episode.date && !isNaN(new Date(episode.date).getTime())
+      ? new Date(episode.date).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })
+      : null;
 
   return (
-    <div className="min-h-screen font-body antialiased">
-      {/* Header */}
-      <header className="w-full border-b-2 border-ink sticky top-0 z-40 bg-paper">
-        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 group">
-            <span className="material-symbols-outlined text-2xl text-primary group-hover:rotate-12 transition-transform duration-300">
-              auto_stories
-            </span>
-            <h1 className="font-display text-xl font-bold tracking-tight text-ink">
-              Ray Peat Wiki
-            </h1>
-          </Link>
-          <nav className="flex gap-6 items-center">
+    <EditorialShell>
+      <article className="w-full max-w-[1320px] px-5 py-6 sm:px-8 sm:py-8 xl:px-10">
+        <div className="flex flex-col gap-8 xl:flex-row xl:items-start xl:gap-10">
+          <div className="min-w-0 flex-1 max-w-[74ch]">
             <Link
               href="/podcasts"
-              className="font-mono text-sm font-medium hover:text-primary transition-colors"
+              className="font-body text-xs text-[#6e6a62] hover:text-[#141413] hover:underline"
             >
-              ARCHIVE
+              ← Interviews
             </Link>
-            <Link
-              href="/wiki"
-              className="font-mono text-sm font-medium hover:text-primary transition-colors"
-            >
-              WIKI
-            </Link>
-          </nav>
-        </div>
-      </header>
 
-      <main className="max-w-5xl mx-auto px-6 py-8">
-        {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm font-mono text-ink-muted mb-6">
-          <Link href="/" className="hover:text-primary">
-            Home
-          </Link>
-          <span>/</span>
-          <Link href="/podcasts" className="hover:text-primary">
-            Archive
-          </Link>
-          <span>/</span>
-          <Link
-            href={`/podcasts?show=${encodeURIComponent(episode.show)}`}
-            className="hover:text-primary"
-          >
-            {showInfo.name}
-          </Link>
-          <span>/</span>
-          <span className="text-ink truncate max-w-[200px]">{episode.title}</span>
-        </nav>
-
-        {/* Episode Header Card */}
-        <div className="bg-surface border-2 border-ink shadow-hard mb-8">
-          <div className="p-6 md:p-8">
-            {/* Show Badge */}
-            <div className="flex items-center gap-3 mb-4">
-              <div
-                className="w-10 h-10 rounded-full flex items-center justify-center text-white"
-                style={{ backgroundColor: showInfo.color }}
+            <div className="mt-4 font-body text-xs text-[#6e6a62] tabular-nums">
+              <Link
+                href={`/podcasts?show=${encodeURIComponent(episode.show)}`}
+                className="font-semibold text-[#1d3557] hover:underline"
               >
-                <span className="material-symbols-outlined text-lg">
-                  {showInfo.icon}
-                </span>
-              </div>
-              <div>
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-ink-muted">
-                  {showInfo.name}
-                </span>
-                <p className="text-xs text-ink-muted">{showInfo.host}</p>
-              </div>
-              {showInfo.externalUrl !== "#" && (
-                <a
-                  href={showInfo.externalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ml-auto text-xs font-mono text-primary hover:underline flex items-center gap-1"
-                >
-                  Visit Show
-                  <span className="material-symbols-outlined text-sm">open_in_new</span>
-                </a>
-              )}
+                {showInfo.name}
+              </Link>
+              {formattedDate ? ` · ${formattedDate}` : ""}
+              {episode.duration ? ` · ${episode.duration}` : ""}
             </div>
 
-            {/* Title */}
-            <h1 className="font-serif text-3xl md:text-4xl font-bold leading-tight mb-4">
-              {episode.title}
+            <h1 className="editorial-h1 mt-3 text-[#141413]">
+              {episode.title.replace(/\\+"/g, '"')}
             </h1>
 
-            {/* Meta */}
-            <div className="flex flex-wrap items-center gap-4 text-sm font-mono text-ink-muted border-t border-ink/10 pt-4 mt-4">
-              {formattedDate && (
-                <span className="flex items-center gap-1">
-                  <span className="material-symbols-outlined text-lg">calendar_today</span>
-                  {formattedDate}
-                </span>
-              )}
-              {episode.duration && (
-                <span className="flex items-center gap-1">
-                  <span className="material-symbols-outlined text-lg">schedule</span>
-                  {episode.duration}
-                </span>
-              )}
-              {episode.speakers.length > 0 && (
-                <span className="flex items-center gap-1">
-                  <span className="material-symbols-outlined text-lg">group</span>
-                  {episode.speakers.join(", ")}
-                </span>
-              )}
-            </div>
-          </div>
+            {/* Audio Player */}
+            {episode.audioUrl ? (
+              <div className="win-panel !bg-[#f0ece2] mt-6 p-4">
+                <audio ref={audioRef} src={episode.audioUrl} preload="metadata" />
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={togglePlay}
+                    className="win-btn-navy shrink-0 px-4 py-1.5 text-xs font-semibold"
+                  >
+                    {isPlaying ? "Pause" : "Listen"}
+                  </button>
 
-          {/* Audio Player */}
-          {episode.audioUrl && (
-            <div className="border-t-2 border-ink bg-paper-dim p-4 md:p-6">
-              <audio
-                ref={audioRef}
-                src={episode.audioUrl}
-                preload="metadata"
-              />
-              <div className="flex items-center gap-4">
-                {/* Play/Pause Button */}
-                <button
-                  onClick={togglePlay}
-                  className="w-14 h-14 rounded-full bg-primary border-2 border-ink shadow-hard-sm flex items-center justify-center hover:shadow-hard hover:-translate-y-0.5 active:shadow-none active:translate-y-0 transition-all"
-                >
-                  <span className="material-symbols-outlined text-2xl text-ink">
-                    {isPlaying ? "pause" : "play_arrow"}
-                  </span>
-                </button>
-
-                {/* Progress */}
-                <div className="flex-grow">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs text-ink-muted w-12">
+                  <div className="flex min-w-[180px] flex-1 items-center gap-3">
+                    <span className="font-body text-xs text-[#6e6a62] tabular-nums">
                       {formatTime(currentTime)}
                     </span>
                     <input
@@ -399,202 +263,108 @@ export default function EpisodePage({
                       max={duration || 100}
                       value={currentTime}
                       onChange={handleSeek}
-                      className="flex-grow h-2 bg-ink/10 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-ink"
+                      aria-label="Audio seek bar"
+                      className="h-1.5 flex-1 cursor-pointer appearance-none bg-[#c5bfb2] accent-[#1d3557]"
                     />
-                    <span className="font-mono text-xs text-ink-muted w-12 text-right">
+                    <span className="font-body text-xs text-[#6e6a62] tabular-nums">
                       {formatTime(duration)}
                     </span>
                   </div>
-                </div>
 
-                {/* Controls */}
-                <div className="hidden sm:flex items-center gap-2">
                   <button
-                    onClick={() => skip(-15)}
-                    className="w-10 h-10 rounded border-2 border-ink bg-surface flex items-center justify-center hover:bg-ink hover:text-white transition-colors"
-                    title="Rewind 15s"
-                  >
-                    <span className="material-symbols-outlined text-lg">replay_10</span>
-                  </button>
-                  <button
-                    onClick={() => skip(30)}
-                    className="w-10 h-10 rounded border-2 border-ink bg-surface flex items-center justify-center hover:bg-ink hover:text-white transition-colors"
-                    title="Forward 30s"
-                  >
-                    <span className="material-symbols-outlined text-lg">forward_30</span>
-                  </button>
-                  <button
+                    type="button"
                     onClick={handlePlaybackRateChange}
-                    className="px-3 h-10 rounded border-2 border-ink bg-surface font-mono text-sm font-bold hover:bg-ink hover:text-white transition-colors"
-                    title="Playback speed"
+                    className="win-btn px-3 py-1.5 text-xs font-semibold text-[#141413] tabular-nums"
                   >
                     {playbackRate}x
                   </button>
                 </div>
               </div>
-            </div>
-          )}
+            ) : null}
 
-          {/* No Audio Available */}
-          {!episode.audioUrl && (
-            <div className="border-t-2 border-ink bg-paper-dim p-4 text-center">
-              <span className="material-symbols-outlined text-2xl text-ink-muted">
-                headset_off
-              </span>
-              <p className="font-mono text-sm text-ink-muted mt-1">
-                Audio not available for this episode
-              </p>
-            </div>
-          )}
-        </div>
-
-        {/* Transcript */}
-        <div className="bg-surface border-2 border-ink shadow-hard-sm">
-          <div className="border-b-2 border-ink p-4 flex items-center justify-between flex-wrap gap-3">
-            <h2 className="font-mono text-sm font-bold uppercase tracking-widest flex items-center gap-2">
-              <span className="material-symbols-outlined">description</span>
-              Transcript
-            </h2>
-            <div className="flex items-center gap-3">
-              {/* Polished/Raw Toggle */}
-              {episode.hasRawTranscript && (
-                <div className="flex items-center border-2 border-ink rounded overflow-hidden">
-                  <button
-                    onClick={() => setShowRawTranscript(false)}
-                    className={`px-3 py-1.5 text-xs font-mono font-bold uppercase transition-colors ${
-                      !showRawTranscript
-                        ? "bg-primary text-ink"
-                        : "bg-surface text-ink-muted hover:bg-paper-dim"
-                    }`}
-                  >
-                    Polished
-                  </button>
-                  <button
-                    onClick={() => setShowRawTranscript(true)}
-                    className={`px-3 py-1.5 text-xs font-mono font-bold uppercase transition-colors border-l-2 border-ink ${
-                      showRawTranscript
-                        ? "bg-primary text-ink"
-                        : "bg-surface text-ink-muted hover:bg-paper-dim"
-                    }`}
-                  >
-                    Raw
-                  </button>
-                </div>
-              )}
-              <span className="font-mono text-xs text-ink-muted">
-                {transcriptBlocks.filter((b) => b.type === "paragraph").length} paragraphs
-              </span>
-            </div>
-          </div>
-
-          <div className="p-6 md:p-8">
-            {transcriptBlocks.length === 0 ? (
-              <div className="text-center py-12">
-                <span className="material-symbols-outlined text-4xl text-ink-muted">
-                  article
-                </span>
-                <p className="mt-4 text-ink-muted">
-                  Transcript not yet available for this episode.
-                </p>
+            {/* Transcript Controls */}
+            {episode.hasRawTranscript ? (
+              <div className="mt-6 flex items-center gap-2 font-body text-xs">
+                <button
+                  type="button"
+                  onClick={() => setShowRawTranscript(false)}
+                  className={
+                    !showRawTranscript
+                      ? "win-btn-navy px-3.5 py-1.5 text-xs font-semibold"
+                      : "win-btn px-3.5 py-1.5 text-xs"
+                  }
+                >
+                  Polished transcript
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowRawTranscript(true)}
+                  className={
+                    showRawTranscript
+                      ? "win-btn-navy px-3.5 py-1.5 text-xs font-semibold"
+                      : "win-btn px-3.5 py-1.5 text-xs"
+                  }
+                >
+                  Raw transcript
+                </button>
               </div>
-            ) : (
-              <div className="prose max-w-none">
-                {transcriptBlocks.map((block, i) => {
+            ) : null}
+
+            {/* Transcript Body */}
+            <div className="prose mt-8">
+              {transcriptBlocks.length === 0 ? (
+                <p className="text-[#6e6a62]">Transcript not yet available for this episode.</p>
+              ) : (
+                transcriptBlocks.map((block, i) => {
                   if (block.type === "section") {
-                    return (
-                      <h2 key={i} className="font-serif">
-                        {block.content}
-                      </h2>
-                    );
+                    return <h2 key={i}>{block.content}</h2>;
                   }
                   if (block.type === "speaker") {
                     return (
                       <div key={i} className="mt-6 first:mt-0">
-                        <span className={`speaker-label ${getSpeakerClass(block.speaker || "")}`}>
+                        <div className={getSpeakerClass(block.speaker || "")}>
                           {block.speaker}
-                        </span>
-                        {block.content && (
-                          <p className="mt-1">{block.content}</p>
-                        )}
+                        </div>
+                        {block.content ? <p className="mt-0.5">{block.content}</p> : null}
                       </div>
                     );
                   }
                   return <p key={i}>{block.content}</p>;
-                })}
+                })
+              )}
+            </div>
+          </div>
+
+          {/* Side Metadata Card */}
+          <aside className="w-full shrink-0 xl:sticky xl:top-20 xl:w-64 space-y-4">
+            <div className="win-panel !bg-[#f0ece2] p-4 space-y-3 font-body text-xs text-[#45433e]">
+              <div className="font-semibold uppercase tracking-wider text-[#6e6a62]">
+                Series Info
               </div>
-            )}
-          </div>
-        </div>
-
-        {/* External Links */}
-        <div className="mt-8 p-6 bg-primary/10 border-2 border-primary rounded">
-          <h3 className="font-mono text-sm font-bold uppercase tracking-widest mb-3 flex items-center gap-2">
-            <span className="material-symbols-outlined">link</span>
-            Learn More
-          </h3>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="https://raypeat.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary text-sm"
-            >
-              RayPeat.com
-              <span className="material-symbols-outlined text-sm">open_in_new</span>
-            </a>
-            {showInfo.externalUrl !== "#" && (
-              <a
-                href={showInfo.externalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary text-sm"
-              >
+              <div className="font-serif text-base font-medium text-[#141413]">
                 {showInfo.name}
-                <span className="material-symbols-outlined text-sm">open_in_new</span>
-              </a>
-            )}
-          </div>
+              </div>
+              {showInfo.host ? (
+                <p className="text-[#45433e]">Host: {showInfo.host}</p>
+              ) : null}
+              <div className="space-y-1.5 border-t border-[#d6d0c4] pt-2.5">
+                <Link
+                  href={`/podcasts?show=${encodeURIComponent(episode.show)}`}
+                  className="win-btn w-full justify-start px-3 py-1.5 text-xs font-medium"
+                >
+                  More from {episode.show} →
+                </Link>
+                <Link
+                  href="/ask"
+                  className="win-btn w-full justify-start px-3 py-1.5 text-xs font-medium"
+                >
+                  Ask Peat Mail →
+                </Link>
+              </div>
+            </div>
+          </aside>
         </div>
-
-        {/* Back Navigation */}
-        <div className="mt-8 flex justify-between items-center">
-          <Link
-            href="/podcasts"
-            className="flex items-center gap-2 font-mono text-sm font-bold hover:text-primary transition-colors"
-          >
-            <span className="material-symbols-outlined">arrow_back</span>
-            Back to Archive
-          </Link>
-          <Link
-            href="/wiki"
-            className="flex items-center gap-2 font-mono text-sm font-bold hover:text-primary transition-colors"
-          >
-            Browse Encyclopedia
-            <span className="material-symbols-outlined">arrow_forward</span>
-          </Link>
-        </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="border-t-2 border-ink mt-16 py-8">
-        <div className="max-w-5xl mx-auto px-6 text-center">
-          <p className="font-mono text-sm text-ink-muted">
-            Ray Peat Wiki is a community project. All content is for educational purposes.
-          </p>
-          <p className="font-mono text-sm text-ink-muted mt-2">
-            Visit{" "}
-            <a
-              href="https://raypeat.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              RayPeat.com
-            </a>{" "}
-            for Ray Peat&apos;s original articles and research.
-          </p>
-        </div>
-      </footer>
-    </div>
+      </article>
+    </EditorialShell>
   );
 }

@@ -2,11 +2,29 @@ import fs from "fs/promises";
 import path from "path";
 import matter from "gray-matter";
 import type { Metadata } from "next";
+import { cleanTitleText, cleanTldrText } from "@/lib/navData";
 import WikiArticleClient from "./WikiArticleClient";
 
 const WIKI_DIR = path.join(process.cwd(), "public", "wiki");
-const SITE_TITLE = "Ray Peat Wiki";
-const FALLBACK_TITLE = "Ray Peat Wiki — An encyclopedia of Ray Peat's bioenergetic framework";
+const SITE_URL = "https://raypeat.wiki";
+const FALLBACK_TITLE = "Encyclopedia Entry";
+const FALLBACK_DESC =
+  "Primary-source synthesis from Raymond Peat's interviews, newsletters, and articles.";
+
+interface ResolvedArticleMeta {
+  title: string;
+  tldr?: string;
+  category?: string;
+  updated?: string;
+  resolvedSlug: string;
+}
+
+function trimDescription(raw?: string): string {
+  const cleaned = cleanTldrText(raw).trim();
+  if (!cleaned) return FALLBACK_DESC;
+  if (cleaned.length <= 160) return cleaned;
+  return cleaned.slice(0, 157).replace(/\s+\S*$/, "") + "...";
+}
 
 // Recursively find all markdown files in the wiki directory.
 // Mirrors src/app/api/wiki/[...slug]/route.ts so slug resolution stays in sync.
@@ -27,16 +45,29 @@ async function getAllWikiFiles(dir: string, baseDir: string = dir): Promise<stri
   return files;
 }
 
-// Resolve a slug to its article title using the same lookup order as the
+// Resolve a slug to its article frontmatter metadata using the same lookup order as the
 // API route: direct path first, then a basename search across all files.
-async function resolveArticleTitle(slugParts: string[]): Promise<string | null> {
+async function resolveArticleMeta(slugParts: string[]): Promise<ResolvedArticleMeta | null> {
+  if (!slugParts || slugParts.length === 0) return null;
   const slugPath = slugParts.join("/");
   const filePath = path.join(WIKI_DIR, `${slugPath}.md`);
 
+  const extractMeta = (fileContent: string, resolvedSlug: string): ResolvedArticleMeta => {
+    const { data } = matter(fileContent);
+    const updatedRaw = data.updated || data.created;
+    const updated = updatedRaw ? String(updatedRaw) : undefined;
+    return {
+      title: String(data.title || slugPath.split("/").pop() || slugPath),
+      tldr: data.tldr ? String(data.tldr) : undefined,
+      category: data.category ? String(data.category) : undefined,
+      updated,
+      resolvedSlug,
+    };
+  };
+
   try {
     const fileContent = await fs.readFile(filePath, "utf-8");
-    const { data } = matter(fileContent);
-    return data.title || slugPath.split("/").pop() || slugPath;
+    return extractMeta(fileContent, slugPath);
   } catch {
     try {
       const files = await getAllWikiFiles(WIKI_DIR);
@@ -46,8 +77,7 @@ async function resolveArticleTitle(slugParts: string[]): Promise<string | null> 
       if (matchingFile) {
         const fullPath = path.join(WIKI_DIR, matchingFile);
         const fileContent = await fs.readFile(fullPath, "utf-8");
-        const { data } = matter(fileContent);
-        return data.title || slugPath;
+        return extractMeta(fileContent, matchingFile.replace(/\.md$/, ""));
       }
     } catch {
       // fall through to null below
@@ -62,17 +92,33 @@ export async function generateMetadata({
   params: Promise<{ slug: string[] }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const meta = await resolveArticleMeta(slug);
 
-  if (!slug || slug.length === 0) {
-    return { title: FALLBACK_TITLE };
+  if (!meta) {
+    return {
+      title: FALLBACK_TITLE,
+      description: FALLBACK_DESC,
+    };
   }
 
-  const title = await resolveArticleTitle(slug);
-  if (!title) {
-    return { title: FALLBACK_TITLE };
-  }
+  const title = cleanTitleText(meta.title);
+  const description = trimDescription(meta.tldr);
+  const canonicalPath = `/wiki/${meta.resolvedSlug}`;
 
-  return { title: `${title} — ${SITE_TITLE}` };
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url: `${SITE_URL}${canonicalPath}`,
+      images: ["/book/cover-front.jpg"],
+    },
+  };
 }
 
 export default async function WikiPage({
@@ -80,5 +126,36 @@ export default async function WikiPage({
 }: {
   params: Promise<{ slug: string[] }>;
 }) {
-  return <WikiArticleClient params={params} />;
+  const { slug } = await params;
+  const meta = await resolveArticleMeta(slug);
+
+  const jsonLd = meta
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: cleanTitleText(meta.title),
+        description: trimDescription(meta.tldr),
+        url: `${SITE_URL}/wiki/${meta.resolvedSlug}`,
+        ...(meta.updated && !isNaN(new Date(meta.updated).getTime())
+          ? { dateModified: new Date(meta.updated).toISOString().split("T")[0] }
+          : {}),
+        isPartOf: {
+          "@type": "WebSite",
+          name: "Ray Peat Wiki",
+          url: SITE_URL,
+        },
+      }
+    : null;
+
+  return (
+    <>
+      {jsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      ) : null}
+      <WikiArticleClient params={params} />
+    </>
+  );
 }

@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
+import { EditorialShell } from "@/components/EditorialShell";
+import { ASK_EMAIL, PRIMARY_SOURCE_URL } from "@/lib/constants";
 
 interface RAGSource {
   text: string;
@@ -23,7 +25,7 @@ interface RAGResponse {
   query: string;
 }
 
-interface Email {
+interface EmailMessage {
   id: number;
   from: string;
   to: string;
@@ -34,32 +36,37 @@ interface Email {
   isUser: boolean;
 }
 
-const SAMPLE_SUBJECTS = [
-  "Question about thyroid and metabolism",
+const SAMPLE_QUESTIONS = [
+  "What does Ray Peat say about thyroid and metabolism?",
   "How does serotonin affect the body?",
-  "Ray Peat's views on aspirin",
-  "Understanding estrogen dominance",
+  "What are Ray Peat's views on aspirin?",
+  "How does Ray Peat describe estrogen dominance?",
 ];
 
 const THINKING_PHRASES = [
   "Consulting the archives...",
-  "Searching 770+ transcripts...",
+  "Searching interview transcripts...",
   "Cross-referencing newsletters...",
-  "Pondering cellular respiration...",
-  "Considering the bioenergetic angle...",
-  "Checking the endocrine implications...",
-  "Evaluating mitochondrial factors...",
-  "Reviewing metabolic pathways...",
-  "Synthesizing research findings...",
-  "Connecting the physiological dots...",
-  "Examining hormonal interplay...",
-  "Contemplating oxidative metabolism...",
+  "Checking bioenergetic pathways...",
+  "Drafting cited reply...",
 ];
 
+const WELCOME_EMAIL: EmailMessage = {
+  id: 0,
+  from: ASK_EMAIL,
+  to: "reader@raypeat.wiki",
+  subject: "Welcome to Ask Peat Mail",
+  date: "Archive Desk",
+  isUser: false,
+  body: [
+    "Write any physiological or dietary question in the compose pane, enter your email in **From**, and press **Send Message**.",
+    "Replies are synthesized directly from Ray Peat's interviews, newsletters, and articles, with clickable primary source attachments included below each answer.",
+    "Need quick starting points? Pick any sample topic on the left to load a draft right away.",
+  ].join("\n\n"),
+};
+
 function formatEmailDate(): string {
-  const now = new Date();
-  return now.toLocaleDateString("en-US", {
-    weekday: "short",
+  return new Date().toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -68,96 +75,117 @@ function formatEmailDate(): string {
   });
 }
 
+function isValidEmail(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+}
+
 export default function AskPeatPage() {
-  const [emails, setEmails] = useState<Email[]>([]);
+  const [emails, setEmails] = useState<EmailMessage[]>([WELCOME_EMAIL]);
   const [userEmail, setUserEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [selectedEmail, setSelectedEmail] = useState<Email | null>(null);
-  const [view, setView] = useState<"compose" | "inbox">("compose");
-  const [emailValidated, setEmailValidated] = useState(false);
+  const [selectedEmail, setSelectedEmail] = useState<EmailMessage | null>(WELCOME_EMAIL);
+  const [view, setView] = useState<"compose" | "read">("compose");
+  const [folderFilter, setFolderFilter] = useState<"inbox" | "sent" | "all">("inbox");
   const [thinkingPhrase, setThinkingPhrase] = useState(THINKING_PHRASES[0]);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const emailIdRef = useRef(0);
 
-  // Cycle through thinking phrases while loading
+  useEffect(() => {
+    const saved = localStorage.getItem("askpeat_email");
+    if (saved) setUserEmail(saved);
+  }, []);
+
   useEffect(() => {
     if (!isLoading) return;
-
     const interval = setInterval(() => {
-      setThinkingPhrase(prev => {
-        const currentIndex = THINKING_PHRASES.indexOf(prev);
-        const nextIndex = (currentIndex + 1) % THINKING_PHRASES.length;
-        return THINKING_PHRASES[nextIndex];
+      setThinkingPhrase((prev) => {
+        const idx = THINKING_PHRASES.indexOf(prev);
+        return THINKING_PHRASES[(idx + 1) % THINKING_PHRASES.length];
       });
     }, 2000);
-
     return () => clearInterval(interval);
   }, [isLoading]);
 
-  // Check if user has provided email before
-  useEffect(() => {
-    const savedEmail = localStorage.getItem("askpeat_email");
-    if (savedEmail) {
-      setUserEmail(savedEmail);
-      setEmailValidated(true);
-    }
-  }, []);
+  const replies = useMemo(() => emails.filter((e) => !e.isUser), [emails]);
 
-  const validateEmail = (email: string) => {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const visibleMessages = useMemo(() => {
+    if (folderFilter === "inbox") return emails.filter((e) => !e.isUser);
+    if (folderFilter === "sent") return emails.filter((e) => e.isUser);
+    return emails;
+  }, [emails, folderFilter]);
+
+  const persistEmailIfValid = (val: string) => {
+    const trimmed = val.trim();
+    if (isValidEmail(trimmed)) {
+      localStorage.setItem("askpeat_email", trimmed);
+      return true;
+    }
+    return false;
   };
 
-  const handleEmailSubmit = () => {
-    if (validateEmail(userEmail)) {
-      localStorage.setItem("askpeat_email", userEmail);
-      setEmailValidated(true);
-    }
+  const resetDraft = () => {
+    setSubject("");
+    setBody("");
+    setError(null);
   };
 
   const handleSend = async () => {
-    if (!body.trim() || isLoading || !emailValidated) return;
+    if (isLoading) return;
+    const trimmedEmail = userEmail.trim();
+    const trimmedBody = body.trim();
+    const trimmedSubject = subject.trim() || "Question for Dr. Peat";
 
-    const newEmail: Email = {
+    if (!isValidEmail(trimmedEmail)) {
+      setError("Enter a valid email address in the From field before sending.");
+      return;
+    }
+    if (!trimmedBody) {
+      setError("Write a question in the message body before sending.");
+      return;
+    }
+
+    localStorage.setItem("askpeat_email", trimmedEmail);
+    setError(null);
+
+    const sentEmail: EmailMessage = {
       id: ++emailIdRef.current,
-      from: userEmail,
-      to: "askray@raypeat.wiki",
-      subject: subject || "Question for Dr. Peat",
-      body: body,
+      from: trimmedEmail,
+      to: ASK_EMAIL,
+      subject: trimmedSubject,
+      body: trimmedBody,
       date: formatEmailDate(),
       isUser: true,
     };
 
-    setEmails((prev) => [newEmail, ...prev]);
+    setEmails((prev) => [sentEmail, ...prev]);
     setSubject("");
     setBody("");
     setIsLoading(true);
-    setError(null);
 
     try {
       const response = await fetch("/api/ask", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-User-Email": userEmail,
+          "X-User-Email": trimmedEmail,
         },
-        body: JSON.stringify({ question: body, limit: 12 }),
+        body: JSON.stringify({ question: trimmedBody, limit: 12 }),
       });
 
       if (!response.ok) {
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
         throw new Error(data.error || "Failed to get response");
       }
 
       const data: RAGResponse = await response.json();
 
-      const replyEmail: Email = {
+      const replyEmail: EmailMessage = {
         id: ++emailIdRef.current,
-        from: "askray@raypeat.wiki",
-        to: userEmail,
-        subject: `Re: ${newEmail.subject}`,
+        from: ASK_EMAIL,
+        to: trimmedEmail,
+        subject: `Re: ${trimmedSubject}`,
         body: data.answer,
         date: formatEmailDate(),
         sources: data.sources,
@@ -166,7 +194,8 @@ export default function AskPeatPage() {
 
       setEmails((prev) => [replyEmail, ...prev]);
       setSelectedEmail(replyEmail);
-      setView("inbox");
+      setFolderFilter("inbox");
+      setView("read");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
@@ -175,471 +204,496 @@ export default function AskPeatPage() {
   };
 
   return (
-    <div className="min-h-screen text-ink font-body antialiased">
-      {/* Header */}
-      <header className="w-full border-b-2 border-ink bg-paper sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 group">
-            <span className="material-symbols-outlined text-3xl text-primary group-hover:rotate-12 transition-transform duration-300">
-              auto_stories
-            </span>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
-              Ray Peat Wiki
-            </h1>
-          </Link>
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex gap-8 items-center">
-            <Link
-              href="/podcasts"
-              className="font-mono text-sm font-medium hover:underline decoration-2 underline-offset-4"
-            >
-              ARCHIVE
-            </Link>
-            <Link
-              href="/wiki"
-              className="font-mono text-sm font-medium hover:underline decoration-2 underline-offset-4"
-            >
-              WIKI
-            </Link>
-            <Link href="/ask" className="btn-primary">
-              ASK PEAT
-            </Link>
-          </nav>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 -mr-2"
-            aria-label="Toggle menu"
+    <EditorialShell>
+      <div className="w-full max-w-[1440px] px-5 py-6 sm:px-8 xl:px-10">
+        {/* Compact Swiss Header */}
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h1 className="editorial-h1 text-[#141413]">Ask Peat Mail</h1>
+            <p className="mt-1 font-body text-sm text-[#45433e]">
+              Compose questions to the Ray Peat archive and inspect cited transcript and article
+              sources.
+            </p>
+          </div>
+          <a
+            href={`mailto:${ASK_EMAIL}`}
+            className="font-body text-xs font-medium text-[#1d3557] hover:underline"
           >
-            <span className="material-symbols-outlined text-2xl">
-              {mobileMenuOpen ? "close" : "menu"}
-            </span>
-          </button>
+            {ASK_EMAIL}
+          </a>
         </div>
 
-        {/* Mobile Menu Drawer */}
-        {mobileMenuOpen && (
-          <div className="md:hidden border-t-2 border-ink bg-surface">
-            <nav className="flex flex-col p-4 gap-2">
-              <Link
-                href="/"
-                onClick={() => setMobileMenuOpen(false)}
-                className="font-mono text-sm font-medium py-3 px-4 border-2 border-ink hover:bg-ink hover:text-white transition-colors"
+        {/* Tactile Windows 95 Email Client Window */}
+        <div className="win-window overflow-hidden">
+          {/* 1. Titlebar */}
+          <div className="win-titlebar">
+            <div className="flex min-w-0 items-center gap-2">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+                className="shrink-0"
               >
-                HOME
-              </Link>
-              <Link
-                href="/podcasts"
-                onClick={() => setMobileMenuOpen(false)}
-                className="font-mono text-sm font-medium py-3 px-4 border-2 border-ink hover:bg-ink hover:text-white transition-colors"
-              >
-                ARCHIVE
-              </Link>
-              <Link
-                href="/wiki"
-                onClick={() => setMobileMenuOpen(false)}
-                className="font-mono text-sm font-medium py-3 px-4 border-2 border-ink hover:bg-ink hover:text-white transition-colors"
-              >
-                WIKI
-              </Link>
-              <Link
-                href="/ask"
-                onClick={() => setMobileMenuOpen(false)}
-                className="btn-primary text-center"
-              >
-                ASK PEAT
-              </Link>
-            </nav>
-          </div>
-        )}
-      </header>
+                <rect
+                  x="1.5"
+                  y="3.5"
+                  width="13"
+                  height="9"
+                  fill="#faf8f4"
+                  stroke="#e6bc3a"
+                  strokeWidth="1.1"
+                />
+                <path
+                  d="M2 4L8 9L14 4"
+                  stroke="#1d3557"
+                  strokeWidth="1.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span className="truncate">
+                Ray Peat Mail: {ASK_EMAIL}
+              </span>
+            </div>
 
-      <main className="max-w-4xl mx-auto px-6 py-12">
-        {/* Page Header */}
-        <div className="mb-8">
-          <div className="inline-block bg-primary text-ink font-mono text-xs font-bold uppercase tracking-widest px-3 py-1 border-2 border-ink shadow-hard-sm mb-4">
-            AI-Powered Research
-          </div>
-          <h1 className="font-serif text-4xl md:text-5xl font-bold leading-[0.95] mb-4">
-            Ask <span className="text-primary">Dr. Peat</span>
-          </h1>
-          <p className="text-ink-muted text-lg max-w-xl">
-            Send an email to our AI research assistant trained on 770+ transcripts,
-            newsletters, and articles from Ray Peat&apos;s archive.
-          </p>
-        </div>
-
-        {/* Email Client */}
-        <div className="bg-surface border-2 border-ink shadow-hard">
-          {/* Toolbar */}
-          <div className="border-b-2 border-ink px-4 py-3 flex items-center justify-between bg-paper-dim">
-            <div className="flex gap-2">
+            <div className="flex shrink-0 items-center gap-1">
               <button
-                onClick={() => setView("compose")}
-                className={`flex items-center gap-2 px-4 py-2 font-mono text-xs font-bold uppercase border-2 transition-all ${
-                  view === "compose"
-                    ? "bg-primary border-ink text-ink shadow-hard-sm"
-                    : "bg-paper border-ink/30 hover:border-ink"
-                }`}
+                type="button"
+                onClick={() => setView("read")}
+                aria-label="View inbox"
+                title="View Inbox"
+                className="win-ctrl"
               >
-                <span className="material-symbols-outlined text-base">edit</span>
-                Compose
+                _
               </button>
               <button
-                onClick={() => setView("inbox")}
-                className={`flex items-center gap-2 px-4 py-2 font-mono text-xs font-bold uppercase border-2 transition-all ${
-                  view === "inbox"
-                    ? "bg-primary border-ink text-ink shadow-hard-sm"
-                    : "bg-paper border-ink/30 hover:border-ink"
-                }`}
+                type="button"
+                onClick={() => setView("compose")}
+                aria-label="New message"
+                title="New Message"
+                className="win-ctrl"
               >
-                <span className="material-symbols-outlined text-base">inbox</span>
-                Inbox ({emails.filter((e) => !e.isUser).length})
+                □
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  resetDraft();
+                  setView("compose");
+                }}
+                aria-label="Reset draft"
+                title="Reset Draft"
+                className="win-ctrl"
+              >
+                ×
               </button>
             </div>
-            {emailValidated && (
-              <span className="text-xs text-ink-muted font-mono">
-                Signed in as {userEmail}
-              </span>
-            )}
           </div>
 
-          {/* Content */}
-          <div className="min-h-[500px]">
-            {!emailValidated ? (
-              /* Email Gate */
-              <div className="flex flex-col items-center justify-center h-[500px] p-8 text-center">
-                <span className="material-symbols-outlined text-6xl text-primary mb-4">
-                  mail
-                </span>
-                <h2 className="font-serif text-2xl font-bold mb-2">
-                  Enter your email to continue
-                </h2>
-                <p className="text-ink-muted mb-6 max-w-md">
-                  We&apos;ll send responses to your research questions directly to your inbox.
-                </p>
-                <div className="w-full max-w-sm space-y-4">
-                  <input
-                    type="email"
-                    value={userEmail}
-                    onChange={(e) => setUserEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="w-full bg-paper border-2 border-ink px-4 py-3 font-body focus:ring-0 focus:border-primary focus:shadow-hard transition-all"
-                    onKeyDown={(e) => e.key === "Enter" && handleEmailSubmit()}
-                  />
+          {/* 2. Classic Menu Strip */}
+          <div className="flex flex-wrap items-center gap-4 border-b border-[#c5bfb2] bg-[#e8e4da] px-3 py-1 font-body text-xs text-[#45433e]">
+            <button
+              type="button"
+              onClick={() => setView("compose")}
+              className="cursor-pointer hover:text-[#141413] hover:underline"
+            >
+              Compose
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setFolderFilter("inbox");
+                if (!selectedEmail && replies[0]) setSelectedEmail(replies[0]);
+                setView("read");
+              }}
+              className="cursor-pointer hover:text-[#141413] hover:underline"
+            >
+              Inbox
+            </button>
+            <Link href="/" className="hover:text-[#141413] hover:underline">
+              Encyclopedia
+            </Link>
+            <Link href="/book" className="hover:text-[#141413] hover:underline">
+              Book
+            </Link>
+            <Link href="/bonus" className="hover:text-[#141413] hover:underline">
+              Reader Bonus
+            </Link>
+          </div>
+
+          {/* 3. Toolbar */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#b8b2a4] bg-[#f0ece2] px-3 py-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setView("compose")}
+                className={
+                  view === "compose"
+                    ? "win-btn-navy px-3 py-1.5 text-xs font-semibold"
+                    : "win-btn px-3 py-1.5 text-xs font-medium"
+                }
+              >
+                New Message
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setFolderFilter("inbox");
+                  if (!selectedEmail && replies[0]) setSelectedEmail(replies[0]);
+                  setView("read");
+                }}
+                className={
+                  view === "read"
+                    ? "win-btn-navy px-3 py-1.5 text-xs font-semibold tabular-nums"
+                    : "win-btn px-3 py-1.5 text-xs font-medium tabular-nums"
+                }
+              >
+                Inbox ({replies.length})
+              </button>
+              {view === "compose" ? (
+                <button
+                  type="button"
+                  onClick={resetDraft}
+                  className="win-btn px-3 py-1.5 text-xs text-[#45433e]"
+                >
+                  Clear Draft
+                </button>
+              ) : null}
+            </div>
+
+            <div className="font-body text-xs text-[#6e6a62]">
+              Archive search with primary citations
+            </div>
+          </div>
+
+          {/* 4. Two-Pane Outlook / Eudora Desktop Split */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[540px]">
+            {/* Left Pane: Folder Tabs + Recessed Message List + Quick Starters */}
+            <aside className="flex flex-col gap-3 border-b border-[#b8b2a4] bg-[#e8e4da] p-3 lg:col-span-4 lg:border-b-0 lg:border-r">
+              <div className="flex items-center gap-1.5">
+                {(
+                  [
+                    { key: "inbox", label: `Inbox (${replies.length})` },
+                    { key: "sent", label: `Sent (${emails.filter((e) => e.isUser).length})` },
+                    { key: "all", label: `All (${emails.length})` },
+                  ] as const
+                ).map((tab) => (
                   <button
-                    onClick={handleEmailSubmit}
-                    disabled={!validateEmail(userEmail)}
-                    className="w-full btn-primary py-3 disabled:opacity-50 disabled:cursor-not-allowed"
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setFolderFilter(tab.key)}
+                    className={
+                      folderFilter === tab.key
+                        ? "win-btn-navy px-2.5 py-1 text-xs font-semibold tabular-nums"
+                        : "win-btn px-2.5 py-1 text-xs tabular-nums"
+                    }
                   >
-                    Continue
+                    {tab.label}
                   </button>
-                  <p className="text-xs text-ink-muted">
-                    By continuing, you agree to receive emails from Ray Peat Wiki.
-                  </p>
+                ))}
+              </div>
+
+              {/* Recessed Message List */}
+              <div className="win-sunken flex-1 max-h-[260px] lg:max-h-[310px] overflow-y-auto divide-y divide-[#e8e4da]">
+                {visibleMessages.length === 0 ? (
+                  <div className="p-3 font-body text-xs text-[#6e6a62]">
+                    No messages in this folder yet.
+                  </div>
+                ) : (
+                  visibleMessages.map((msg) => {
+                    const isSelected = view === "read" && selectedEmail?.id === msg.id;
+                    return (
+                      <button
+                        key={msg.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedEmail(msg);
+                          setView("read");
+                        }}
+                        className={
+                          isSelected
+                            ? "block w-full cursor-pointer bg-[#1d3557] px-3 py-2.5 text-left text-[#faf8f4]"
+                            : "block w-full cursor-pointer bg-white px-3 py-2.5 text-left text-[#141413] hover:bg-[#f0ece2]"
+                        }
+                      >
+                        <div className="flex items-center justify-between gap-2 font-body text-[11px] tabular-nums">
+                          <span
+                            className={
+                              isSelected ? "font-semibold text-[#faf8f4]" : "font-semibold text-[#1d3557]"
+                            }
+                          >
+                            {msg.isUser ? `To: ${msg.to}` : msg.from}
+                          </span>
+                          <span
+                            className={
+                              isSelected ? "text-[#faf8f4]/75" : "text-[#6e6a62]"
+                            }
+                          >
+                            {msg.date}
+                          </span>
+                        </div>
+                        <div
+                          className={
+                            isSelected
+                              ? "mt-0.5 truncate font-body text-xs font-medium text-[#faf8f4]"
+                              : "mt-0.5 truncate font-body text-xs font-medium text-[#141413]"
+                          }
+                        >
+                          {msg.subject}
+                        </div>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+
+              {/* Starter Questions Box */}
+              <div className="space-y-1.5 pt-1">
+                <div className="font-body text-[11px] font-semibold uppercase tracking-wider text-[#45433e]">
+                  Sample Questions
+                </div>
+                <div className="space-y-1.5">
+                  {SAMPLE_QUESTIONS.map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      onClick={() => {
+                        setSubject(q);
+                        setBody(q);
+                        setError(null);
+                        setView("compose");
+                      }}
+                      className="win-btn w-full justify-start px-2.5 py-1.5 text-left font-body text-xs leading-4 text-[#141413]"
+                    >
+                      <span className="truncate">{q}</span>
+                    </button>
+                  ))}
                 </div>
               </div>
-            ) : view === "compose" ? (
-              /* Compose View */
-              <div className="p-6">
-                <div className="space-y-4">
-                  {/* To Field */}
-                  <div className="flex items-center gap-4 pb-4 border-b border-ink/10">
-                    <label className="w-16 font-mono text-xs font-bold uppercase text-ink-muted">
-                      To:
-                    </label>
-                    <div className="flex-1 flex items-center gap-2">
-                      <span className="material-symbols-outlined text-primary text-lg">
-                        smart_toy
+            </aside>
+
+            {/* Right Pane: Compose Editor OR Read Email + Source Attachments */}
+            <section className="flex flex-col bg-[#f0ece2] p-4 sm:p-5 lg:col-span-8">
+              {view === "compose" ? (
+                <div className="flex flex-1 flex-col">
+                  {/* Structured Header Rows */}
+                  <div className="space-y-2">
+                    <div className="grid grid-cols-1 items-center gap-1.5 sm:grid-cols-[72px_1fr]">
+                      <span className="font-body text-xs font-semibold text-[#45433e]">
+                        To:
                       </span>
-                      <span className="font-medium">askray@raypeat.wiki</span>
-                      <span className="text-xs text-ink-muted">(AI Research Assistant)</span>
+                      <div className="win-sunken-warm px-3 py-1.5 font-body text-xs font-medium text-[#1d3557]">
+                        {ASK_EMAIL}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 items-center gap-1.5 sm:grid-cols-[72px_1fr]">
+                      <label
+                        htmlFor="ask-from-email"
+                        className="font-body text-xs font-semibold text-[#45433e]"
+                      >
+                        From:
+                      </label>
+                      <input
+                        id="ask-from-email"
+                        type="email"
+                        value={userEmail}
+                        onChange={(e) => {
+                          setUserEmail(e.target.value);
+                          if (error) setError(null);
+                        }}
+                        onBlur={() => persistEmailIfValid(userEmail)}
+                        placeholder="you@email.com (required to send)"
+                        className="win-sunken h-9 w-full px-3 font-body text-xs text-[#141413] placeholder:text-[#6e6a62]"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 items-center gap-1.5 sm:grid-cols-[72px_1fr]">
+                      <label
+                        htmlFor="ask-subject"
+                        className="font-body text-xs font-semibold text-[#45433e]"
+                      >
+                        Subject:
+                      </label>
+                      <input
+                        id="ask-subject"
+                        type="text"
+                        value={subject}
+                        onChange={(e) => setSubject(e.target.value)}
+                        placeholder="Question about thyroid, sugar, PUFA..."
+                        className="win-sunken h-9 w-full px-3 font-body text-xs text-[#141413] placeholder:text-[#6e6a62]"
+                      />
                     </div>
                   </div>
 
-                  {/* From Field */}
-                  <div className="flex items-center gap-4 pb-4 border-b border-ink/10">
-                    <label className="w-16 font-mono text-xs font-bold uppercase text-ink-muted">
-                      From:
+                  {/* Message Composer Well */}
+                  <div className="mt-3 flex flex-1 flex-col">
+                    <label htmlFor="ask-body" className="sr-only">
+                      Message body
                     </label>
-                    <span className="font-medium">{userEmail}</span>
-                  </div>
-
-                  {/* Subject Field */}
-                  <div className="flex items-center gap-4 pb-4 border-b border-ink/10">
-                    <label className="w-16 font-mono text-xs font-bold uppercase text-ink-muted">
-                      Subject:
-                    </label>
-                    <input
-                      type="text"
-                      value={subject}
-                      onChange={(e) => setSubject(e.target.value)}
-                      placeholder="What's your question about?"
-                      className="flex-1 bg-transparent border-none focus:ring-0 font-medium placeholder:text-ink-muted/50"
+                    <textarea
+                      id="ask-body"
+                      value={body}
+                      onChange={(e) => {
+                        setBody(e.target.value);
+                        if (error) setError(null);
+                      }}
+                      placeholder="Write your question for Dr. Peat's published archive..."
+                      rows={9}
+                      className="win-sunken min-h-[240px] w-full flex-1 resize-y p-3.5 font-body text-sm leading-6 text-[#141413] placeholder:text-[#6e6a62]"
                     />
                   </div>
 
-                  {/* Body */}
-                  <textarea
-                    value={body}
-                    onChange={(e) => setBody(e.target.value)}
-                    placeholder="Dear Dr. Peat,
-
-I have a question about..."
-                    rows={10}
-                    className="w-full bg-paper border-2 border-ink/20 focus:border-ink p-4 font-body resize-none focus:ring-0 focus:shadow-hard-sm transition-all"
-                  />
-
-                  {/* Actions */}
-                  <div className="flex items-center justify-between pt-4">
-                    <div className="flex gap-2">
-                      {SAMPLE_SUBJECTS.slice(0, 2).map((s, i) => (
-                        <button
-                          key={i}
-                          onClick={() => {
-                            setSubject(s);
-                            setBody(`Dear Dr. Peat,\n\nI'd like to learn more about ${s.toLowerCase()}. What are your thoughts on this topic?\n\nThank you.`);
-                          }}
-                          className="text-xs px-3 py-1.5 bg-paper-dim border border-ink/20 hover:border-primary hover:text-primary transition-all"
-                        >
-                          {s}
-                        </button>
-                      ))}
+                  {/* Bottom Send Bar */}
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                      {error ? (
+                        <p className="font-body text-xs font-medium text-[#dc2626]">{error}</p>
+                      ) : (
+                        <p className="font-body text-xs text-[#6e6a62]">
+                          Answers return right here in your Inbox with source links.
+                        </p>
+                      )}
                     </div>
-                    <div className="flex gap-3">
+
+                    <div className="flex shrink-0 items-center gap-2">
                       <button
-                        onClick={() => {
-                          setSubject("");
-                          setBody("");
-                        }}
-                        className="px-4 py-2 font-mono text-xs font-bold uppercase border-2 border-ink/30 hover:border-ink transition-all"
+                        type="button"
+                        onClick={resetDraft}
+                        className="win-btn px-3.5 py-2 text-xs font-medium"
                       >
                         Clear
                       </button>
                       <button
+                        type="button"
                         onClick={handleSend}
-                        disabled={!body.trim() || isLoading}
-                        className="btn-primary flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                        disabled={isLoading}
+                        className="win-btn-navy px-5 py-2 text-xs font-semibold sm:text-sm"
                       >
-                        {isLoading ? (
-                          <>
-                            <span className="material-symbols-outlined text-base animate-spin">
-                              progress_activity
-                            </span>
-                            <span className="min-w-[200px] text-left">{thinkingPhrase}</span>
-                          </>
-                        ) : (
-                          <>
-                            <span className="material-symbols-outlined text-base">send</span>
-                            Send
-                          </>
-                        )}
+                        {isLoading ? thinkingPhrase : "Send Message"}
                       </button>
                     </div>
                   </div>
-
-                  {error && (
-                    <div className="mt-4 p-3 bg-red-50 border-2 border-red-200 text-red-700 text-sm flex items-center gap-2">
-                      <span className="material-symbols-outlined text-base">error</span>
-                      {error}
-                    </div>
-                  )}
                 </div>
-              </div>
-            ) : (
-              /* Inbox View */
-              <div className="flex h-[500px]">
-                {/* Email List */}
-                <div className="w-1/3 border-r-2 border-ink overflow-y-auto">
-                  {emails.length === 0 ? (
-                    <div className="p-6 text-center text-ink-muted">
-                      <span className="material-symbols-outlined text-4xl mb-2 block">
-                        inbox
+              ) : selectedEmail ? (
+                <div className="flex flex-1 flex-col">
+                  {/* Email Envelope Header */}
+                  <div className="win-sunken-warm p-3.5 space-y-1 font-body text-xs">
+                    <div className="flex flex-wrap justify-between gap-2 text-[#6e6a62] tabular-nums">
+                      <span>
+                        <strong className="text-[#45433e]">From:</strong> {selectedEmail.from}
                       </span>
-                      <p className="text-sm">No messages yet</p>
+                      <span>{selectedEmail.date}</span>
                     </div>
-                  ) : (
-                    emails.map((email) => (
-                      <div
-                        key={email.id}
-                        onClick={() => setSelectedEmail(email)}
-                        className={`p-4 border-b border-ink/10 cursor-pointer transition-all ${
-                          selectedEmail?.id === email.id
-                            ? "bg-primary/10 border-l-4 border-l-primary"
-                            : "hover:bg-paper-dim"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="material-symbols-outlined text-sm">
-                            {email.isUser ? "send" : "mark_email_read"}
-                          </span>
-                          <span className="font-mono text-xs font-bold uppercase">
-                            {email.isUser ? "Sent" : "From Dr. Peat"}
-                          </span>
-                        </div>
-                        <p className="font-medium text-sm truncate">{email.subject}</p>
-                        <p className="text-xs text-ink-muted mt-1">{email.date}</p>
-                      </div>
-                    ))
-                  )}
-                </div>
+                    <div className="text-[#6e6a62]">
+                      <strong className="text-[#45433e]">To:</strong> {selectedEmail.to}
+                    </div>
+                    <h2 className="pt-1 font-serif text-xl font-medium leading-7 text-[#141413]">
+                      {selectedEmail.subject}
+                    </h2>
+                  </div>
 
-                {/* Email Preview */}
-                <div className="flex-1 overflow-y-auto">
-                  {selectedEmail ? (
-                    <div className="p-6">
-                      {/* Email Header */}
-                      <div className="bg-paper-dim border-2 border-ink/10 p-4 mb-6">
-                        <div className="grid grid-cols-[60px_1fr] gap-2 text-sm">
-                          <span className="font-mono text-xs font-bold uppercase text-ink-muted">
-                            From:
-                          </span>
-                          <span>{selectedEmail.from}</span>
-                          <span className="font-mono text-xs font-bold uppercase text-ink-muted">
-                            To:
-                          </span>
-                          <span>{selectedEmail.to}</span>
-                          <span className="font-mono text-xs font-bold uppercase text-ink-muted">
-                            Subject:
-                          </span>
-                          <span className="font-bold">{selectedEmail.subject}</span>
-                          <span className="font-mono text-xs font-bold uppercase text-ink-muted">
-                            Date:
-                          </span>
-                          <span>{selectedEmail.date}</span>
-                        </div>
-                      </div>
-
-                      {/* Email Body */}
-                      <div className="prose prose-sm max-w-none mb-6">
-                        {selectedEmail.isUser ? (
-                          <p className="whitespace-pre-wrap">{selectedEmail.body}</p>
-                        ) : (
-                          <ReactMarkdown>{selectedEmail.body}</ReactMarkdown>
-                        )}
-                      </div>
-
-                      {/* Sources (Attachments) */}
-                      {selectedEmail.sources && selectedEmail.sources.length > 0 && (
-                        <div className="pt-6 border-t-2 border-ink/10">
-                          <h4 className="font-mono text-xs font-bold uppercase tracking-widest text-ink-muted mb-4 flex items-center gap-2">
-                            <span className="material-symbols-outlined text-base">
-                              attach_file
-                            </span>
-                            Sources ({selectedEmail.sources.length} references)
-                          </h4>
-                          <div className="grid gap-2">
-                            {selectedEmail.sources.slice(0, 6).map((source, j) => {
-                              const href = source.url || (source.episode_id ? `/episode/${source.episode_id}` : null);
-                              const inner = (
-                                <div className="flex items-start justify-between gap-2">
-                                  <div className="flex-1 min-w-0">
-                                    <p className="font-medium text-sm truncate group-hover:text-primary transition-colors">
-                                      {source.episode_title}
-                                    </p>
-                                    <p className="text-xs text-ink-muted mt-1">
-                                      {source.section_header} • {source.show}
-                                    </p>
-                                  </div>
-                                  {href && (
-                                    <span className="material-symbols-outlined text-ink-muted text-sm group-hover:text-primary transition-colors">
-                                      open_in_new
-                                    </span>
-                                  )}
-                                </div>
-                              );
-                              return href ? (
-                                <Link
-                                  key={j}
-                                  href={href}
-                                  className="block p-3 bg-paper-dim border-2 border-ink/10 hover:border-primary hover:bg-primary/5 transition-all group"
-                                >
-                                  {inner}
-                                </Link>
-                              ) : (
-                                <div
-                                  key={j}
-                                  className="block p-3 bg-paper-dim border-2 border-ink/10 group"
-                                >
-                                  {inner}
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Reply Button */}
-                      {!selectedEmail.isUser && (
-                        <div className="mt-6 pt-6 border-t-2 border-ink/10">
-                          <button
-                            onClick={() => setView("compose")}
-                            className="btn-primary flex items-center gap-2"
-                          >
-                            <span className="material-symbols-outlined text-base">reply</span>
-                            Reply
-                          </button>
-                        </div>
+                  {/* Message Body Well */}
+                  <div className="win-sunken mt-3 flex-1 overflow-y-auto p-5">
+                    <div className="article-body prose">
+                      {selectedEmail.isUser ? (
+                        <p className="whitespace-pre-wrap">{selectedEmail.body}</p>
+                      ) : (
+                        <ReactMarkdown>{selectedEmail.body}</ReactMarkdown>
                       )}
                     </div>
-                  ) : (
-                    <div className="flex items-center justify-center h-full text-ink-muted">
-                      <div className="text-center">
-                        <span className="material-symbols-outlined text-4xl mb-2 block">
-                          mail
-                        </span>
-                        <p className="text-sm">Select a message to read</p>
+                  </div>
+
+                  {/* Source Attachments */}
+                  {selectedEmail.sources && selectedEmail.sources.length > 0 ? (
+                    <div className="mt-4 space-y-2">
+                      <div className="font-body text-xs font-semibold uppercase tracking-wider text-[#45433e]">
+                        Attachments · Primary Sources ({Math.min(6, selectedEmail.sources.length)})
+                      </div>
+                      <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+                        {selectedEmail.sources.slice(0, 6).map((source, j) => {
+                          const href =
+                            source.url ||
+                            (source.episode_id ? `/episode/${source.episode_id}` : null);
+                          return href ? (
+                            <Link
+                              key={j}
+                              href={href}
+                              className="win-panel group block p-3 transition-colors hover:bg-[#f0ece2]"
+                            >
+                              <div className="truncate font-body text-xs font-semibold text-[#141413] group-hover:text-[#1d3557] group-hover:underline">
+                                {source.episode_title}
+                              </div>
+                              <div className="mt-0.5 truncate font-body text-[11px] text-[#6e6a62]">
+                                {source.section_header} · {source.show}
+                              </div>
+                            </Link>
+                          ) : (
+                            <div key={j} className="win-panel p-3">
+                              <div className="truncate font-body text-xs font-semibold text-[#141413]">
+                                {source.episode_title}
+                              </div>
+                              <div className="mt-0.5 truncate font-body text-[11px] text-[#6e6a62]">
+                                {source.section_header} · {source.show}
+                              </div>
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
-                  )}
+                  ) : null}
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setView("compose")}
+                      className="win-btn-navy px-4 py-2 text-xs font-semibold"
+                    >
+                      Reply / Ask Another Question
+                    </button>
+                  </div>
                 </div>
-              </div>
-            )}
+              ) : (
+                <div className="win-sunken flex flex-1 items-center justify-center p-8 font-body text-sm text-[#6e6a62]">
+                  Select a message from your Inbox or write a new question.
+                </div>
+              )}
+            </section>
           </div>
 
-          {/* Status Bar */}
-          <div className="border-t-2 border-ink px-4 py-2 bg-paper-dim flex justify-between items-center">
-            <span className="font-mono text-xs text-ink-muted">
-              {emails.length} message{emails.length !== 1 ? "s" : ""}
-            </span>
-            <span className="font-mono text-xs text-ink-muted flex items-center gap-2">
-              <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-              Connected to Ray Peat Wiki
-            </span>
+          {/* 5. Classic 3-Cell Recessed Status Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#ffffff] bg-[#e8e4da] px-2.5 py-1.5 font-body text-xs text-[#45433e] tabular-nums">
+            <div className="win-status-cell min-w-[180px] flex-1">
+              {isLoading ? thinkingPhrase : "Ready"}
+            </div>
+            <div className="win-status-cell">
+              {emails.length} message{emails.length === 1 ? "" : "s"}
+            </div>
+            <div className="win-status-cell flex items-center gap-1.5">
+              <span className="inline-block h-2 w-2 rounded-full bg-[#0d9488]" />
+              <span>Connected: Ray Peat Archive</span>
+            </div>
           </div>
         </div>
 
-
-        {/* Disclaimer */}
-        <div className="mt-6 text-center text-ink-muted text-xs space-y-1">
-          <p>
-            <strong>This is not Ray Peat.</strong> Independent AI research tool over the published
-            writings and interviews of Raymond Peat, PhD (1936–2022) — not affiliated with his
-            estate, and not medical advice.
-          </p>
-          <p>
-            <a href="https://raypeat.com" target="_blank" rel="noopener noreferrer" className="underline">
-              RayPeat.com
-            </a>{" "}
-            and his books are always the primary sources · Direct inbox:{" "}
-            <a href="mailto:askray@raypeat.wiki" className="underline">askray@raypeat.wiki</a>
-          </p>
-        </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="border-t-2 border-ink bg-paper-dim py-8 mt-12">
-        <div className="max-w-7xl mx-auto px-6 text-center font-mono text-xs text-ink-muted">
-          <p>
-            © 2026 Ray Peat Wiki · Independent bioenergetic archive ·{" "}
-            <Link href="/methodology" className="underline">How it&apos;s built</Link> ·{" "}
-            <a href="https://creativeintel.agency" target="_blank" rel="noopener noreferrer" className="underline">
-              Creative Intelligence Agency ↗
-            </a>
-          </p>
-        </div>
-      </footer>
-    </div>
+        {/* Concise Disclaimer */}
+        <p className="mt-4 font-body text-xs leading-5 text-[#6e6a62]">
+          Independent research tool over the published writings and interviews of Raymond Peat, PhD
+          (1936-2022). Not Ray Peat, not affiliated with his estate, and not medical advice. Primary
+          sources:{" "}
+          <a
+            href={PRIMARY_SOURCE_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-2 hover:text-[#141413]"
+          >
+            RayPeat.com
+          </a>
+          .
+        </p>
+      </div>
+    </EditorialShell>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
-import { usePlayer } from "@/contexts/PlayerContext";
 import Link from "next/link";
+import { usePlayer } from "@/contexts/PlayerContext";
 
 export default function AudioPlayer() {
   const {
@@ -36,12 +36,12 @@ export default function AudioPlayer() {
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-paper border-t-2 border-ink shadow-hard safe-bottom">
+    <div className="fixed bottom-0 left-0 right-0 z-50 border-t-2 border-[#ffffff] bg-[#e8e4da] shadow-[0_-2px_0_#7d786c] safe-bottom">
       {/* Progress Bar */}
-      <div className="w-full h-1 bg-ink/20 group cursor-pointer relative">
+      <div className="relative h-1.5 w-full cursor-pointer bg-[#c5bfb2]">
         <div
-          className="absolute top-0 left-0 h-full bg-primary"
-          style={{ width: `${(currentTime / duration) * 100}%` }}
+          className="absolute left-0 top-0 h-full bg-[#1d3557]"
+          style={{ width: `${duration ? (currentTime / duration) * 100 : 0}%` }}
         />
         <input
           type="range"
@@ -49,64 +49,57 @@ export default function AudioPlayer() {
           max={duration || 100}
           value={currentTime}
           onChange={handleSeek}
-          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+          aria-label="Audio playback progress"
+          className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
         />
       </div>
 
-      <div className="max-w-screen-2xl mx-auto px-4 py-3 flex items-center gap-4">
-        {/* Play/Pause Button */}
+      <div className="flex w-full items-center gap-3 px-4 py-2.5 sm:gap-4 sm:px-8">
         <button
+          type="button"
           onClick={toggle}
-          className="w-10 h-10 flex items-center justify-center bg-primary border-2 border-ink shadow-hard-sm hover:shadow-hard hover:-translate-y-0.5 active:shadow-none active:translate-y-0 transition-all flex-shrink-0"
+          className="win-btn-navy shrink-0 px-3.5 py-1.5 text-xs font-semibold"
         >
-          <span className="material-symbols-outlined text-ink">
-            {isPlaying ? "pause" : "play_arrow"}
-          </span>
+          {isPlaying ? "Pause" : "Play"}
         </button>
 
-        {/* Episode Info */}
-        <div className="flex-1 min-w-0">
-          <Link 
+        <div className="min-w-0 flex-1">
+          <Link
             href={`/episode/${encodeURIComponent(currentEpisode.slug)}`}
-            className="block hover:text-primary transition-colors"
+            className="block truncate font-serif text-sm font-medium text-[#141413] hover:text-[#1d3557] hover:underline"
           >
-            <h3 className="font-medium text-sm truncate text-ink">
-              {currentEpisode.title}
-            </h3>
+            {currentEpisode.title.replace(/\\+"/g, '"')}
           </Link>
-          <div className="flex items-center gap-2 text-xs text-ink-muted truncate font-mono">
+          <div className="flex items-center gap-2 truncate font-body text-xs text-[#6e6a62] tabular-nums">
             <span>{currentEpisode.show}</span>
-            <span>•</span>
+            <span>·</span>
             <span>
               {formatTime(currentTime)} / {formatTime(duration)}
             </span>
           </div>
         </div>
 
-        {/* Controls */}
-        <div className="flex items-center gap-2 flex-shrink-0">
-          {/* Rewind 15s */}
+        <div className="flex shrink-0 items-center gap-1.5 font-body text-xs">
           <button
+            type="button"
             onClick={() => seek(Math.max(0, currentTime - 15))}
-            className="p-2 border-2 border-ink bg-surface hover:bg-primary hover:shadow-hard-sm transition-all"
+            className="win-btn px-2.5 py-1.5 font-medium text-[#45433e]"
             title="Rewind 15s"
           >
-            <span className="material-symbols-outlined text-lg">replay_10</span>
+            -15s
           </button>
-
-          {/* Forward 30s */}
           <button
+            type="button"
             onClick={() => seek(Math.min(duration, currentTime + 30))}
-            className="p-2 border-2 border-ink bg-surface hover:bg-primary hover:shadow-hard-sm transition-all"
+            className="win-btn px-2.5 py-1.5 font-medium text-[#45433e]"
             title="Forward 30s"
           >
-            <span className="material-symbols-outlined text-lg">forward_30</span>
+            +30s
           </button>
-
-          {/* Speed */}
           <button
+            type="button"
             onClick={cyclePlaybackRate}
-            className="min-w-[3rem] px-3 py-2 text-xs font-mono font-bold border-2 border-ink bg-surface hover:bg-primary hover:shadow-hard-sm transition-all"
+            className="win-btn px-2.5 py-1.5 font-semibold text-[#141413] tabular-nums"
           >
             {playbackRate}x
           </button>
@@ -115,7 +108,3 @@ export default function AudioPlayer() {
     </div>
   );
 }
-
-
-
-

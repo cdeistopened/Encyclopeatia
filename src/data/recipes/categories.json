@@ -1,0 +1,30 @@
+{
+  "breakfast": {
+    "label": "Breakfast",
+    "accent": "yellow"
+  },
+  "desserts": {
+    "label": "Desserts & Gummies",
+    "accent": "violet"
+  },
+  "ice-cream": {
+    "label": "Ice Cream",
+    "accent": "teal"
+  },
+  "mains": {
+    "label": "Mains & Liver",
+    "accent": "navy"
+  },
+  "pizza-pasta-bread": {
+    "label": "Pizza, Pasta & Bread",
+    "accent": "orange"
+  },
+  "snacks-drinks": {
+    "label": "Snacks & Drinks",
+    "accent": "red"
+  },
+  "technique": {
+    "label": "Technique & Hacks",
+    "accent": "grey"
+  }
+}

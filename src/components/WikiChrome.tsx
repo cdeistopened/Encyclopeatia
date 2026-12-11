@@ -1,49 +1,74 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ASK_EMAIL, CIA_SITE_URL, DIET_SITE_URL, PRIMARY_SOURCE_URL } from "@/lib/constants";
+import { ASK_EMAIL, PRIMARY_SOURCE_URL } from "@/lib/constants";
 
 type Active = "home" | "wiki" | "sources" | "ask" | "methodology";
 
-/** Locked-design wordmark navbar, shared across wiki pages. */
 export function WikiNav({ active, right }: { active?: Active; right?: ReactNode }) {
+  const links = [
+    { href: "/", label: "Encyclopedia", isActive: active === "home" || active === "wiki" },
+    { href: "/podcasts", label: "Interviews", isActive: active === "sources" },
+    { href: "/ask", label: "Ask", isActive: active === "ask" },
+    { href: "/book", label: "Book", isActive: false },
+    { href: "/bonus", label: "Recipes", isActive: false },
+  ];
+
   return (
-    <div className="navbar">
-      <div className="nav-left">
-        <Link href="/" className="wm wm-md">
-          Ray Peat Wiki<span className="dot">.</span>
+    <header className="sticky top-0 z-30 bg-[#faf8f4]/92 backdrop-blur-md">
+      <div className="mx-auto flex h-20 max-w-[960px] items-center justify-between gap-6 px-6 sm:px-10">
+        <Link href="/" className="font-serif text-xl font-medium tracking-tight text-[#141413]">
+          Ray Peat Wiki
         </Link>
-        <Link href="/" className={`nav-link${active === "home" ? " active" : ""}`}>Home</Link>
-        <Link href="/podcasts" className={`nav-link${active === "sources" ? " active" : ""}`}>Sources</Link>
-        <Link href="/ask" className={`nav-link${active === "ask" ? " active" : ""}`}>Ask</Link>
-        <Link href="/methodology" className={`nav-link${active === "methodology" ? " active" : ""}`}>Method</Link>
-        <a href={`${DIET_SITE_URL}/book`} target="_blank" rel="noopener noreferrer" className="nav-link">
-          Book ↗
-        </a>
+
+        <div className="flex items-center gap-6">
+          <nav className="hidden items-center gap-6 md:flex">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={
+                  l.isActive
+                    ? "font-body text-sm font-semibold text-[#141413]"
+                    : "font-body text-sm text-[#78746c] hover:text-[#141413]"
+                }
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          {right}
+        </div>
       </div>
-      <div className="nav-right">{right}</div>
-    </div>
+    </header>
   );
 }
 
-/** Locked-design footer, shared across wiki pages with explicit non-affiliation disclaimer. */
 export function WikiFooter() {
   return (
-    <div className="footer">
-      <div>
-        Not Ray Peat (1936–2022) · Independent compilation edited by Charlie Deist ·{" "}
-        <a href={PRIMARY_SOURCE_URL} target="_blank" rel="noopener noreferrer">RayPeat.com</a>{" "}
-        &amp; his books are primary sources · Not medical advice ·{" "}
-        <a href={`mailto:${ASK_EMAIL}`}>{ASK_EMAIL}</a>
+    <footer className="mt-20 bg-[#f2eee6]/60 py-12">
+      <div className="mx-auto max-w-[960px] px-6 sm:px-10 space-y-6">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-body text-sm text-[#45433e]">
+          <Link href="/" className="hover:text-[#141413]">Encyclopedia</Link>
+          <Link href="/podcasts" className="hover:text-[#141413]">Interviews</Link>
+          <Link href="/ask" className="hover:text-[#141413]">Ask</Link>
+          <Link href="/book" className="hover:text-[#141413]">Book</Link>
+          <Link href="/bonus" className="hover:text-[#141413]">Recipes</Link>
+          <a href={PRIMARY_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[#141413]">
+            RayPeat.com ↗
+          </a>
+          <a href={`mailto:${ASK_EMAIL}`} className="hover:text-[#141413]">{ASK_EMAIL}</a>
+        </div>
+        <p className="max-w-[62ch] font-body text-xs leading-5 text-[#78746c]">
+          Independent archive. Not affiliated with Raymond Peat (1936-2022) or his estate. Primary
+          sources:{" "}
+          <a href={PRIMARY_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="underline">
+            RayPeat.com
+          </a>
+          . Not medical advice.
+        </p>
       </div>
-      <div>
-        <Link href="/">Home</Link>
-        <Link href="/podcasts">Sources</Link>
-        <Link href="/ask">Ask</Link>
-        <Link href="/methodology">Methodology</Link>
-        <a href={`${DIET_SITE_URL}/book`} target="_blank" rel="noopener noreferrer">Book</a>
-        <a href={`${DIET_SITE_URL}/merch`} target="_blank" rel="noopener noreferrer">Prints</a>
-        <a href={CIA_SITE_URL} target="_blank" rel="noopener noreferrer">CIA ↗</a>
-      </div>
-    </div>
+    </footer>
   );
 }
