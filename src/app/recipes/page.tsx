@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { EditorialShell } from "@/components/EditorialShell";
@@ -240,15 +240,7 @@ function RecipesContent() {
 export default function RecipesPage() {
   return (
     <EditorialShell>
-      <Suspense
-        fallback={
-          <div className="w-full max-w-[1360px] px-5 py-12 sm:px-8 xl:px-10 font-body text-sm text-[#6e6a62]">
-            Loading recipes...
-          </div>
-        }
-      >
-        <RecipesContent />
-      </Suspense>
+      <RecipesContent />
     </EditorialShell>
   );
 }

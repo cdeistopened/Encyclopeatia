@@ -1,26 +1,8 @@
-"use client";
-
-import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import { EditorialShell } from "@/components/EditorialShell";
 import { cleanTitleText, cleanTldrText } from "@/lib/navData";
-
-interface WikiArticle {
-  slug: string;
-  title: string;
-  category?: string;
-  status?: string;
-  mentions?: number;
-  aliases?: string[];
-  content: string;
-  redirect?: string;
-  tldr?: string;
-  tags?: string[];
-  confidence?: string;
-  explored?: boolean;
-  sources?: string[];
-}
+import type { WikiArticle } from "@/lib/wikiContent";
 
 function slugifyHeading(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -34,14 +16,6 @@ function textOf(node: React.ReactNode): string {
     return textOf(props?.children);
   }
   return "";
-}
-
-function processWikilinks(content: string): string {
-  return content.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (match, link, display) => {
-    const linkText = display || link;
-    const slug = link.toLowerCase().replace(/\s+/g, "-");
-    return `[${linkText}](/wiki/${slug})`;
-  });
 }
 
 function WikiLink({ href, children }: { href?: string; children?: React.ReactNode }) {
@@ -85,54 +59,7 @@ function formatCategoryLabel(key: string): string {
   return key.charAt(0).toUpperCase() + key.slice(1);
 }
 
-export default function WikiArticleClient({ params }: { params: Promise<{ slug: string[] }> }) {
-  const { slug: slugParts } = use(params);
-  const slug = slugParts.join("/");
-
-  const [article, setArticle] = useState<WikiArticle | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetch(`/api/wiki/${encodeURIComponent(slug)}`)
-      .then((res) => {
-        if (!res.ok) throw new Error("Article not found");
-        return res.json();
-      })
-      .then((data) => {
-        setArticle(data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setLoading(false);
-      });
-  }, [slug]);
-
-  if (loading) {
-    return (
-      <EditorialShell>
-        <div className="w-full max-w-[1360px] px-5 py-12 sm:px-8 xl:px-10 font-body text-sm text-[#6e6a62]">
-          Loading article...
-        </div>
-      </EditorialShell>
-    );
-  }
-
-  if (error || !article) {
-    return (
-      <EditorialShell>
-        <div className="w-full max-w-[1360px] px-5 py-12 sm:px-8 xl:px-10">
-          <h1 className="editorial-h1 text-[#141413]">Article not found</h1>
-          <p className="editorial-prose mt-3">{error || "Unable to load this article."}</p>
-          <Link href="/" className="win-btn mt-6 px-4 py-2 text-xs font-medium">
-            ← Ray Peat Encyclopedia
-          </Link>
-        </div>
-      </EditorialShell>
-    );
-  }
-
+export default function WikiArticleView({ article }: { article: WikiArticle }) {
   if (article.redirect) {
     const redirectSlug = article.redirect
       .replace(/\[\[|\]\]/g, "")
@@ -158,7 +85,6 @@ export default function WikiArticleClient({ params }: { params: Promise<{ slug: 
       new RegExp(`^\\s*${article.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\n+`, "i"),
       ""
     );
-  const processedContent = processWikilinks(bodyContent);
 
   const toc = Array.from(article.content.matchAll(/^##\s+(.+)$/gm)).map((m) => ({
     text: m[1].replace(/[*_`]/g, "").trim(),
@@ -213,7 +139,7 @@ export default function WikiArticleClient({ params }: { params: Promise<{ slug: 
                   h3: ({ children }) => <h3 id={slugifyHeading(textOf(children))}>{children}</h3>,
                 }}
               >
-                {processedContent}
+                {bodyContent}
               </ReactMarkdown>
             </div>
           </div>
